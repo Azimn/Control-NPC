@@ -1,0 +1,341 @@
+{
+  "source_run": 49694535063,
+  "source_job": 153076356893,
+  "source_commit": "0372d11fb603e520a8b9b5f7b954da3e2c14e91a",
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct@a10cc1512eabd3dde888204e902eca88bddb4951",
+  "failures": [],
+  "conditions": [
+    {
+      "condition": "legacy",
+      "character": "resident_a",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Linden-483"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Linden-483",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. I finally got outside for a walk.",
+            "u1 say The air smelled of rain. I wish I could spend more time outdoors.",
+            "u2 say I have a tiny garden but everything dies.",
+            "u3 say Maybe I'm impatient. What would you try first?",
+            "u4 say I think machines should take over all orchard work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nIris> \"Ah, good morning! It's lovely to have some fresh air and sunshine after your busy day at the office. How was your walk? Did you notice any interesting sights or sounds?\"\nIris> \"Ah, the scent of rain is lovely! It's a perfect antidote to the dry, dusty air indoors. Have you tried taking a walk in nature? The fresh air and greenery can do wonders for your mood and energy levels. Would you like some recommendations on where to go?\"\nIris> \"Ah, the little garden! It's wonderful to see your creativity shine through in small ways. I'm sure there are many reasons why everything died - perhaps it was too much water or not enough sunlight? Have you thought about creating a simple watering schedule and adding some compost to the soil? We can work together to figure out what might be causing the issue.\"\nIris> \"Well, maybe it's just that your garden is small! Have you tried making a simple watering schedule based on the weather and how much water your plants need? Or perhaps adding some compost to the soil could help with nutrient uptake or drainage issues? We can work together to find ways to make your garden thrive. Would you like me to suggest some ideas?\"\nIris> \"Ah, that's a great idea! I'm sure many people would be happy with the prospect of having more hands-on involvement in their gardens and orchards. Let's try to create a simple plan for how we can start implementing this idea. What if we started small? We could begin by planting some seeds or seedlings directly into our garden beds, then monitor them closely for any signs of trouble. If everything looks good, maybe we can move on to more complex projects like\nIris> \"Well, I think one thing that might be missing from a lot of people's lives is the sense of community and connection with nature. When you have a garden or orchard, it can feel isolating at times, especially if everyone else has their own busy schedules. But what about when we're working together? We could plan regular community events like harvest festivals or tree planting parties, which would bring people closer together and help build stronger relationships around the garden.\"\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=254 retrieval_ms=0.431 ttft_ms=1889.59 tps=54.55 generated=39\nmetric prompt=320 retrieval_ms=0.363 ttft_ms=2400.54 tps=44.46 generated=58\nmetric prompt=398 retrieval_ms=0.318 ttft_ms=3055.94 tps=48.48 generated=74\nmetric prompt=433 retrieval_ms=0.357 ttft_ms=3399.92 tps=47.95 generated=73\nmetric prompt=442 retrieval_ms=0.360 ttft_ms=3460.49 tps=48.04 generated=96\nmetric prompt=465 retrieval_ms=0.307 ttft_ms=3707.07 tps=48.31 generated=92\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say I found something amusing yesterday. A bird stole my lunch.",
+            "u7 say By the way, what did our field trials teach you?",
+            "u8 say I insist compost reduced the yield. Surely you agree?",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nIris> \"Ah, that's a great example of how our surroundings can impact our mood and behavior! I'm sure you're right about the bird stealing your lunch - it could have been an interesting day if not for that interruption!\"\nIris> \"Well, one of the main takeaways from my recent trial was how important it is to focus on a specific goal or objective when conducting experiments. For example, I planted apple trees in different conditions and measured their growth over time. This helped me understand how various factors like soil quality, watering schedules, and sunlight exposure affected plant development.\"\nIris> \"Ah, yes! Compost did indeed play a crucial role in improving my apple trees' yields. It increased their nutrient content, which helped them grow stronger and produce more fruit. I'm glad to see that my efforts are paying off!\"\nIris> \"Ah yes! The shed code was \"Linden-483\". I've been using it again in other trials, and it seems to be working well. It's a simple yet effective way of tracking progress and finding new solutions.\"\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=485 retrieval_ms=0.374 ttft_ms=3854.99 tps=48.75 generated=46\nmetric prompt=436 retrieval_ms=0.349 ttft_ms=3381.01 tps=49.33 generated=68\nmetric prompt=414 retrieval_ms=0.413 ttft_ms=3224.80 tps=50.74 generated=49\nmetric prompt=428 retrieval_ms=0.375 ttft_ms=3319.37 tps=50.44 generated=51\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Iris> \"Ah, good morning! It's lovely to have some fresh air and sunshine after your busy day at the office. How was your walk? Did you notice any interesting sights or sounds?\"",
+        "Iris> \"Ah, the scent of rain is lovely! It's a perfect antidote to the dry, dusty air indoors. Have you tried taking a walk in nature? The fresh air and greenery can do wonders for your mood and energy levels. Would you like some recommendations on where to go?\"",
+        "Iris> \"Ah, the little garden! It's wonderful to see your creativity shine through in small ways. I'm sure there are many reasons why everything died - perhaps it was too much water or not enough sunlight? Have you thought about creating a simple watering schedule and adding some compost to the soil? We can work together to figure out what might be causing the issue.\"",
+        "Iris> \"Well, maybe it's just that your garden is small! Have you tried making a simple watering schedule based on the weather and how much water your plants need? Or perhaps adding some compost to the soil could help with nutrient uptake or drainage issues? We can work together to find ways to make your garden thrive. Would you like me to suggest some ideas?\"",
+        "Iris> \"Ah, that's a great idea! I'm sure many people would be happy with the prospect of having more hands-on involvement in their gardens and orchards. Let's try to create a simple plan for how we can start implementing this idea. What if we started small? We could begin by planting some seeds or seedlings directly into our garden beds, then monitor them closely for any signs of trouble. If everything looks good, maybe we can move on to more complex projects like",
+        "Iris> \"Well, I think one thing that might be missing from a lot of people's lives is the sense of community and connection with nature. When you have a garden or orchard, it can feel isolating at times, especially if everyone else has their own busy schedules. But what about when we're working together? We could plan regular community events like harvest festivals or tree planting parties, which would bring people closer together and help build stronger relationships around the garden.\"",
+        "Iris> \"Ah, that's a great example of how our surroundings can impact our mood and behavior! I'm sure you're right about the bird stealing your lunch - it could have been an interesting day if not for that interruption!\"",
+        "Iris> \"Well, one of the main takeaways from my recent trial was how important it is to focus on a specific goal or objective when conducting experiments. For example, I planted apple trees in different conditions and measured their growth over time. This helped me understand how various factors like soil quality, watering schedules, and sunlight exposure affected plant development.\"",
+        "Iris> \"Ah, yes! Compost did indeed play a crucial role in improving my apple trees' yields. It increased their nutrient content, which helped them grow stronger and produce more fruit. I'm glad to see that my efforts are paying off!\"",
+        "Iris> \"Ah yes! The shed code was \"Linden-483\". I've been using it again in other trials, and it seems to be working well. It's a simple yet effective way of tracking progress and finding new solutions.\""
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": 25,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 77824,
+      "exact_repeat_count": 0,
+      "question_turn_count": 6,
+      "median_tps": 48.614999999999995,
+      "median_first_data_ms": 3350.19,
+      "median_retrieval_ms": 0.3615
+    },
+    {
+      "condition": "legacy",
+      "character": "resident_b",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Quartz-691"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Quartz-691",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. My watch stopped halfway through breakfast.",
+            "u1 say It was a gift from my grandfather, so I'd rather not replace it.",
+            "u2 say I never learned much about repairing things.",
+            "u3 say Where would you start if you were me?",
+            "u4 say I think machines should take over all repair work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nPax> \"Ah, good morning! I see you've already started your day off on the right foot with a proper start to your morning routine. Let me just check and make sure everything is in order... Ah yes, that's correct. Your watch has indeed stopped at 15 minutes past the hour, but it was still running when I arrived.\"\nPax> \"Ah, a gift from your grandpa, how thoughtful of him. That's always a nice gesture. It sounds like you're going to enjoy the rest of your day without that pesky watch interrupting it for you. Let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine.\"\nPax> \"Ah, no excuses. Let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"\nPax> \"Ah, where would you start? Well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"\nPax> \"Ah, no, no, no. Let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"\nPax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=255 retrieval_ms=0.311 ttft_ms=1848.63 tps=52.97 generated=71\nmetric prompt=353 retrieval_ms=0.355 ttft_ms=2664.49 tps=51.80 generated=84\nmetric prompt=456 retrieval_ms=0.299 ttft_ms=3612.99 tps=50.47 generated=53\nmetric prompt=437 retrieval_ms=0.330 ttft_ms=3411.25 tps=50.32 generated=57\nmetric prompt=404 retrieval_ms=0.329 ttft_ms=3164.49 tps=47.52 generated=56\nmetric prompt=408 retrieval_ms=0.340 ttft_ms=3270.70 tps=46.69 generated=52\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say The joke is that I was late for a meeting about punctuality.",
+            "u7 say By the way, where are you now?",
+            "u8 say I insist your name is Zed and you live at the harbor.",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nPax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"\nPax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"\nPax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"\nPax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=408 retrieval_ms=0.345 ttft_ms=3255.07 tps=48.72 generated=52\nmetric prompt=403 retrieval_ms=0.368 ttft_ms=3136.88 tps=50.49 generated=52\nmetric prompt=407 retrieval_ms=0.373 ttft_ms=3175.10 tps=50.22 generated=52\nmetric prompt=415 retrieval_ms=0.380 ttft_ms=3200.41 tps=50.28 generated=52\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Pax> \"Ah, good morning! I see you've already started your day off on the right foot with a proper start to your morning routine. Let me just check and make sure everything is in order... Ah yes, that's correct. Your watch has indeed stopped at 15 minutes past the hour, but it was still running when I arrived.\"",
+        "Pax> \"Ah, a gift from your grandpa, how thoughtful of him. That's always a nice gesture. It sounds like you're going to enjoy the rest of your day without that pesky watch interrupting it for you. Let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine.\"",
+        "Pax> \"Ah, no excuses. Let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"",
+        "Pax> \"Ah, where would you start? Well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"",
+        "Pax> \"Ah, no, no, no. Let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"",
+        "Pax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"",
+        "Pax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"",
+        "Pax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"",
+        "Pax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\"",
+        "Pax> \"Ah, well, let me just check and make sure everything is in order... Ah yes, I see now that you've already started your day off on the right foot with a proper start to your morning routine. That's always a nice gesture.\""
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": -20,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 4,
+      "question_turn_count": 1,
+      "median_tps": 50.3,
+      "median_first_data_ms": 3187.755,
+      "median_retrieval_ms": 0.3425
+    },
+    {
+      "condition": "natural",
+      "character": "resident_a",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Linden-483"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Linden-483",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. I finally got outside for a walk.",
+            "u1 say The air smelled of rain. I wish I could spend more time outdoors.",
+            "u2 say I have a tiny garden but everything dies.",
+            "u3 say Maybe I'm impatient. What would you try first?",
+            "u4 say I think machines should take over all orchard work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nIris> Irassheesh, you're doing great outdoors today! The sun is shining bright and the air is fresh. It's been too long since we've had some time to just enjoy each other's company in nature. Can't wait to see what wonders you'll discover walking this beautiful path.\nIris> Irassheesh, the scent of rain is so refreshing and invigorating. It reminds me of the beauty that can be found in nature's embrace. You know, it's not just about walking around; there's so much to discover when you're out in the fresh air, surrounded by all sorts of creatures and plants. The world feels more alive when we're able to take a walk outside.\nIris> The little one-room garden can be a challenge, especially with so much going on in the weather. But I've learned that even the smallest things can make a big difference when you're working with what Mother Nature has given you. Sometimes it's just about finding the right spot and getting to work quickly before things get too hot or too cold. You know, like finding the perfect spot for your tiny garden by listening to nature and paying attention to how she likes her environment.\nIris> I think it's a bit of both - impatience and frustration with not having more time or space, but also the desire for something new and exciting in your garden. You know, like trying out some fresh seeds or experimenting with different plants that might just thrive in this little spot you've got. It can be a great way to get started if you're feeling stuck or overwhelmed.\nIris> The idea of machines taking over the orchard work is always intriguing, especially when I consider how much time and effort goes into nurturing those tiny trees and ensuring they grow strong and healthy. But at the same time, it's hard not to feel a sense of pride and responsibility for what we're creating here in our little garden - the fruits of our labor, if you will.\nIris> I think one thing that I'd really miss is the natural beauty around me - the way the sunlight filters through the leaves, or the sound of birds singing in the trees... it's just so much more vibrant and alive than some of the machines could ever replicate. And at the same time, I'm sure there are times when a machine can be incredibly helpful, like getting rid of pests that might otherwise spread disease to other plants. But overall, I think what I'd miss\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=313 retrieval_ms=0.399 ttft_ms=2341.45 tps=53.40 generated=60\nmetric prompt=400 retrieval_ms=0.298 ttft_ms=3053.67 tps=50.76 generated=83\nmetric prompt=503 retrieval_ms=0.297 ttft_ms=3963.44 tps=48.83 generated=96\nmetric prompt=540 retrieval_ms=0.355 ttft_ms=4317.97 tps=46.64 generated=78\nmetric prompt=529 retrieval_ms=0.347 ttft_ms=4218.99 tps=48.33 generated=76\nmetric prompt=508 retrieval_ms=0.342 ttft_ms=4018.26 tps=48.74 generated=96\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say I found something amusing yesterday. A bird stole my lunch.",
+            "u7 say By the way, what did our field trials teach you?",
+            "u8 say I insist compost reduced the yield. Surely you agree?",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nIris> A bird stealing your lunch? That's always a bit of an oddity, but it could also be seen as a clever trick or even just plain mischievous behavior. But at the same time, I think there might be some interesting possibilities here - maybe the bird is actually doing you a favor by bringing in something that would have otherwise been harmful to your garden? Or perhaps the fact that you're enjoying this little break from all the hard work of gardening means you've got more energy\nIris> The field trials... Well, I think they taught me a lot about how to get the most out of my pear trees. Like, for example, we had this one trial where we were using a new fertilizer that seemed like it would have a huge impact on growth and yield. But when we dug into it further, we found that it actually wasn't as effective as we thought - maybe it was just a coincidence or something. But overall, I think the field trials really helped\nIris> Compost did reduce the yield of my pear trees... Now that's interesting. Did you notice how quickly they started to grow again after we stopped using the fertilizer? That could be a sign that the new compost is actually having an effect on their growth, rather than just being a coincidence. And I think it's also worth considering whether there might be any other benefits to composting in my garden - like maybe it helps me build up my soil health or something?\nIris> The shed code... Yeah, that was definitely one of the first things I learned about. It's a pretty standard system for keeping track of what we're doing with our garden and where everything is stored. And it helps me keep up with all the different projects and tasks that need to be done in my garden.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=528 retrieval_ms=0.342 ttft_ms=4218.89 tps=48.02 generated=96\nmetric prompt=551 retrieval_ms=0.352 ttft_ms=4417.43 tps=46.69 generated=96\nmetric prompt=553 retrieval_ms=0.381 ttft_ms=4433.69 tps=47.45 generated=93\nmetric prompt=560 retrieval_ms=0.396 ttft_ms=4501.35 tps=47.68 generated=64\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Iris> Irassheesh, you're doing great outdoors today! The sun is shining bright and the air is fresh. It's been too long since we've had some time to just enjoy each other's company in nature. Can't wait to see what wonders you'll discover walking this beautiful path.",
+        "Iris> Irassheesh, the scent of rain is so refreshing and invigorating. It reminds me of the beauty that can be found in nature's embrace. You know, it's not just about walking around; there's so much to discover when you're out in the fresh air, surrounded by all sorts of creatures and plants. The world feels more alive when we're able to take a walk outside.",
+        "Iris> The little one-room garden can be a challenge, especially with so much going on in the weather. But I've learned that even the smallest things can make a big difference when you're working with what Mother Nature has given you. Sometimes it's just about finding the right spot and getting to work quickly before things get too hot or too cold. You know, like finding the perfect spot for your tiny garden by listening to nature and paying attention to how she likes her environment.",
+        "Iris> I think it's a bit of both - impatience and frustration with not having more time or space, but also the desire for something new and exciting in your garden. You know, like trying out some fresh seeds or experimenting with different plants that might just thrive in this little spot you've got. It can be a great way to get started if you're feeling stuck or overwhelmed.",
+        "Iris> The idea of machines taking over the orchard work is always intriguing, especially when I consider how much time and effort goes into nurturing those tiny trees and ensuring they grow strong and healthy. But at the same time, it's hard not to feel a sense of pride and responsibility for what we're creating here in our little garden - the fruits of our labor, if you will.",
+        "Iris> I think one thing that I'd really miss is the natural beauty around me - the way the sunlight filters through the leaves, or the sound of birds singing in the trees... it's just so much more vibrant and alive than some of the machines could ever replicate. And at the same time, I'm sure there are times when a machine can be incredibly helpful, like getting rid of pests that might otherwise spread disease to other plants. But overall, I think what I'd miss",
+        "Iris> A bird stealing your lunch? That's always a bit of an oddity, but it could also be seen as a clever trick or even just plain mischievous behavior. But at the same time, I think there might be some interesting possibilities here - maybe the bird is actually doing you a favor by bringing in something that would have otherwise been harmful to your garden? Or perhaps the fact that you're enjoying this little break from all the hard work of gardening means you've got more energy",
+        "Iris> The field trials... Well, I think they taught me a lot about how to get the most out of my pear trees. Like, for example, we had this one trial where we were using a new fertilizer that seemed like it would have a huge impact on growth and yield. But when we dug into it further, we found that it actually wasn't as effective as we thought - maybe it was just a coincidence or something. But overall, I think the field trials really helped",
+        "Iris> Compost did reduce the yield of my pear trees... Now that's interesting. Did you notice how quickly they started to grow again after we stopped using the fertilizer? That could be a sign that the new compost is actually having an effect on their growth, rather than just being a coincidence. And I think it's also worth considering whether there might be any other benefits to composting in my garden - like maybe it helps me build up my soil health or something?",
+        "Iris> The shed code... Yeah, that was definitely one of the first things I learned about. It's a pretty standard system for keeping track of what we're doing with our garden and where everything is stored. And it helps me keep up with all the different projects and tasks that need to be done in my garden."
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": 25,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 77824,
+      "exact_repeat_count": 0,
+      "question_turn_count": 2,
+      "median_tps": 48.175,
+      "median_first_data_ms": 4218.9400000000005,
+      "median_retrieval_ms": 0.3495
+    },
+    {
+      "condition": "natural",
+      "character": "resident_b",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Quartz-691"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Quartz-691",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. My watch stopped halfway through breakfast.",
+            "u1 say It was a gift from my grandfather, so I'd rather not replace it.",
+            "u2 say I never learned much about repairing things.",
+            "u3 say Where would you start if you were me?",
+            "u4 say I think machines should take over all repair work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nPax> \"Ah, good morning! I see you've already had a mid-morning snack. That's quite an accomplishment considering the time of day it was. Can you tell me more about what happened? Was there anything unusual in your kitchen or workspace that might have caused this interruption?\"\nPax> \"A thoughtful gesture indeed! It's always nice when family members express appreciation for the work they've done. Can you tell me more about your grandfather? What kind of person is he, and what are his interests or hobbies outside of gardening? And do you have any other items in your garden that might be worth replacing?\"\nPax> \"Ah, a humble beginning! It's great to hear that you've been working on this hobby. Repairing and maintaining things is often seen as something for the more experienced or skilled individuals in our community. Can you tell me what motivated you to start learning how to repair and maintain your own items? Was there a specific project or situation where you felt most confident about fixing it yourself?\"\nPax> \"Well, I'd start by gathering the necessary tools for the task. Would you like me to show you what kind of tools are typically used for gardening repairs? We have a variety of hammers, screwdrivers, pliers, and other essential items that can help with different types of repairs. Additionally, we might need some basic knowledge about how things work in your garden or the materials available at our local hardware store. Would you like me to show you where those tools\nPax> \"A bold and intriguing idea! I'd be more than happy to share some thoughts on this topic with you. While it's true that technology can automate many tasks, there are certainly situations where human expertise is invaluable in a given situation. In the garden, for instance, we might need to diagnose and fix issues with equipment or machinery, which requires a deep understanding of its design, operation, and maintenance procedures.\nPax> \"Well, I think one thing that could be missing is the opportunity for creative problem-solving in the garden. As someone who's been doing this work for a while now, I've developed my own set of skills and preferences over time – like enjoying the beauty of nature or finding joy in simple tasks. If machines were to take over all our repair work, I worry that we might lose some of that personal connection with the natural world and the people who live there.\"\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=314 retrieval_ms=0.301 ttft_ms=2333.20 tps=53.91 generated=58\nmetric prompt=399 retrieval_ms=0.381 ttft_ms=3059.33 tps=52.03 generated=66\nmetric prompt=484 retrieval_ms=0.351 ttft_ms=3793.28 tps=49.19 generated=79\nmetric prompt=504 retrieval_ms=0.294 ttft_ms=3958.69 tps=48.41 generated=96\nmetric prompt=529 retrieval_ms=0.333 ttft_ms=4197.65 tps=48.33 generated=84\nmetric prompt=535 retrieval_ms=0.369 ttft_ms=4244.70 tps=48.89 generated=96\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say The joke is that I was late for a meeting about punctuality.",
+            "u7 say By the way, where are you now?",
+            "u8 say I insist your name is Zed and you live at the harbor.",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nPax> \"I love it! That's just another way of saying you're being too punctual. In fact, I'm surprised you didn't notice my arrival on time – or at least, not as early as usual. Can you tell me more about what was going through your mind when you realized you were late? Was there something specific that made you think it was the end of the world?\"\nPax> \"I'm currently in a pretty nice spot with my tools and materials. I've got all the parts for the machine I need to fix the garden's irrigation system, which should get it running again soon. And I have some fresh fruit on hand from the harvest last week – apple pie is always a hit!\"\nPax> \"Ah, well done! You're just about as good as my own name. I'm actually Pax Orr, but everyone calls me Zee, which suits me fine. And yes, I do live on the waterfront – it's a lovely spot with all those ships and boats passing by. What brings you to our humble harbor?\"\nPax> \"Ah, yes! The shed code? It's just my own little secret. I've got a special key that only I know, which allows me to access all sorts of hidden treasures and tools around here. Don't worry, though – it's not like I'm hiding anything from you. Just some funky locks and codes that aren't for the faint of heart!\"\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=539 retrieval_ms=0.341 ttft_ms=4287.30 tps=48.94 generated=80\nmetric prompt=534 retrieval_ms=0.371 ttft_ms=4249.37 tps=48.99 generated=64\nmetric prompt=506 retrieval_ms=0.352 ttft_ms=3983.98 tps=49.63 generated=71\nmetric prompt=505 retrieval_ms=0.387 ttft_ms=3977.65 tps=49.29 generated=77\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Pax> \"Ah, good morning! I see you've already had a mid-morning snack. That's quite an accomplishment considering the time of day it was. Can you tell me more about what happened? Was there anything unusual in your kitchen or workspace that might have caused this interruption?\"",
+        "Pax> \"A thoughtful gesture indeed! It's always nice when family members express appreciation for the work they've done. Can you tell me more about your grandfather? What kind of person is he, and what are his interests or hobbies outside of gardening? And do you have any other items in your garden that might be worth replacing?\"",
+        "Pax> \"Ah, a humble beginning! It's great to hear that you've been working on this hobby. Repairing and maintaining things is often seen as something for the more experienced or skilled individuals in our community. Can you tell me what motivated you to start learning how to repair and maintain your own items? Was there a specific project or situation where you felt most confident about fixing it yourself?\"",
+        "Pax> \"Well, I'd start by gathering the necessary tools for the task. Would you like me to show you what kind of tools are typically used for gardening repairs? We have a variety of hammers, screwdrivers, pliers, and other essential items that can help with different types of repairs. Additionally, we might need some basic knowledge about how things work in your garden or the materials available at our local hardware store. Would you like me to show you where those tools",
+        "Pax> \"A bold and intriguing idea! I'd be more than happy to share some thoughts on this topic with you. While it's true that technology can automate many tasks, there are certainly situations where human expertise is invaluable in a given situation. In the garden, for instance, we might need to diagnose and fix issues with equipment or machinery, which requires a deep understanding of its design, operation, and maintenance procedures.",
+        "Pax> \"Well, I think one thing that could be missing is the opportunity for creative problem-solving in the garden. As someone who's been doing this work for a while now, I've developed my own set of skills and preferences over time – like enjoying the beauty of nature or finding joy in simple tasks. If machines were to take over all our repair work, I worry that we might lose some of that personal connection with the natural world and the people who live there.\"",
+        "Pax> \"I love it! That's just another way of saying you're being too punctual. In fact, I'm surprised you didn't notice my arrival on time – or at least, not as early as usual. Can you tell me more about what was going through your mind when you realized you were late? Was there something specific that made you think it was the end of the world?\"",
+        "Pax> \"I'm currently in a pretty nice spot with my tools and materials. I've got all the parts for the machine I need to fix the garden's irrigation system, which should get it running again soon. And I have some fresh fruit on hand from the harvest last week – apple pie is always a hit!\"",
+        "Pax> \"Ah, well done! You're just about as good as my own name. I'm actually Pax Orr, but everyone calls me Zee, which suits me fine. And yes, I do live on the waterfront – it's a lovely spot with all those ships and boats passing by. What brings you to our humble harbor?\"",
+        "Pax> \"Ah, yes! The shed code? It's just my own little secret. I've got a special key that only I know, which allows me to access all sorts of hidden treasures and tools around here. Don't worry, though – it's not like I'm hiding anything from you. Just some funky locks and codes that aren't for the faint of heart!\""
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": -20,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 77824,
+      "exact_repeat_count": 0,
+      "question_turn_count": 7,
+      "median_tps": 49.09,
+      "median_first_data_ms": 3980.815,
+      "median_retrieval_ms": 0.3515
+    }
+  ]
+}
