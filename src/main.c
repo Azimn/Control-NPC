@@ -85,7 +85,7 @@ int main(int argc, char **argv) {
     else
       return 2;
   }
-  if ((strcmp(dialogue, "legacy") && strcmp(dialogue, "natural")) ||
+  if ((strcmp(dialogue, "legacy") && strcmp(dialogue, "natural") && strcmp(dialogue, "compact")) ||
       (strcmp(model_template, "chatml") && strcmp(model_template, "qwen3")))
     return 2;
   if (strcmp(condition, "control") && strcmp(condition, "equal") &&
