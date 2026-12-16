@@ -18,7 +18,7 @@ for path in args.reports:
         if not sessions:
             continue
         # Include missing and failed responses verbatim, without cherry picking.
-        cases.append((report["model"], c["condition"], c["character"], [
+        cases.append((report.get("model", report.get("model_condition", path.stem)), c["condition"], c["character"], [
             {"input": s["input"], "stdout": s["stdout"], "returncode": s["returncode"]}
             for s in sessions[1:]
         ]))
