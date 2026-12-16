@@ -117,3 +117,13 @@ python3 bench/model_swap.py build/control-npc http://127.0.0.1:8080 http://127.0
 ```
 
 Replace the labels with actual model revisions and record backend revision, quantization and settings separately. The output records raw responses and state/action checks, not human judgments of conversational fidelity. No real-model v0.2 result is claimed until this is executed.
+
+## Conversational qualification
+
+The native CLI accepts `--dialogue legacy|natural` (default natural) and `--template chatml|qwen3` (default chatml). The latter pre-fills the Qwen3 non-thinking template. These switches affect expression only, not simulation state or event authorization. The legacy prompt here means the v0.2 pre-conversation-change prompt, not the entire v0.1 release; use commit 4d9ca0c for the latter.
+
+The [Real CPU conversations workflow](.github/workflows/conversation.yml) builds the pinned upstream llama.cpp backend and executes matched 10-turn scenarios for both residents with legacy and natural prompts. Four models are compared: the original Qwen3 0.6B and Qwen2.5 1.5B GGUFs, SmolLM2 360M Instruct, and the existing SmolLM2 360M NPC Roleplay fine-tune. The SmolLM models are converted with the same pinned backend and quantized to Q4_K_M; the resolved upstream revisions and resulting checksums are archived. No conversational quality score is inferred from generation metrics.
+
+Download all workflow artifacts and run `python3 bench/blind_conversation.py path/to/report1.json path/to/report2.json --output ratings` with all available reports. Give independent raters transcripts.jsonl and ratings.csv, not private-key.csv. Rate naturalness separately from identity, factual grounding, and state continuity. Include failed speech attempts. The fixed visitor scripts measure matched scenarios, not free-form adaptive human conversation; follow with unscripted blinded human interviews.
+
+The upstream roleplay fine-tune is the universal specialization condition, not a character-specific model. A separate individual specialization experiment should use the same base, quantization, inference settings and disjoint training/evaluation conversations for Iris and Pax. Do not train on the benchmark scripts, private codes, or mutable state values. No individual LoRA has been trained in this pass.
