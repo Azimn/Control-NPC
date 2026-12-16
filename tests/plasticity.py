@@ -20,8 +20,11 @@ with tempfile.TemporaryDirectory() as tmp:
         return json.loads(play("state", save, endpoint)[-1])
     def event(line, expected="ok", save=db):
         out = play(line, save)[0]
+        if expected == "duplicate":
+            assert out == "duplicate", out
+            return None
         assert out.split()[1] == expected, out
-        return json.loads(out.split(" ", 2)[2]) if expected != "duplicate" else None
+        return json.loads(out.split(" ", 2)[2])
 
     assert state()["compost"] == -25
     event("bad trial 3 1", "unreachable")
