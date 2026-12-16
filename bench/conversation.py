@@ -143,12 +143,12 @@ with (dest / "server.log").open("w") as log, tempfile.TemporaryDirectory() as tm
         report["failures"].append(repr(exc))
     finally:
         stop.set()
+        report["max_reaped_child_KiB_before_server_shutdown"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
         if server.poll() is None:
             server.terminate()
             try: server.wait(timeout=10)
             except subprocess.TimeoutExpired: server.kill(); server.wait()
         report["system_peak_used_KiB"] = peak
-        report["client_peak_KiB"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
         (dest/"report.json").write_text(json.dumps(report, indent=2))
         print(json.dumps({"model":args.label, "failures":report["failures"]}),flush=True)
 raise SystemExit(bool(report["failures"]))
