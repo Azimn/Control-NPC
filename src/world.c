@@ -41,6 +41,18 @@ static void routine(State *s) {
     break;
   }
 }
+/* Trusted paired field measurements, not visitor assertions or model output. */
+static int yields(const char *arg, long *compost, long *plain) {
+  char *end;
+  if (!isdigit((unsigned char)*arg))
+    return 0;
+  *compost = strtol(arg, &end, 10);
+  if (*end != ' ' || !isdigit((unsigned char)end[1]))
+    return 0;
+  *plain = strtol(end + 1, &end, 10);
+  return !*end && *compost >= 0 && *compost <= 100 &&
+         *plain >= 0 && *plain <= 100;
+}
 const char *act(State *s, const char *op, const char *arg) {
   if (IS(op, "tick")) {
     s->tick++;
@@ -62,6 +74,31 @@ const char *act(State *s, const char *op, const char *arg) {
     s->fruit = clamp(s->fruit + 1, 0);
     s->trust = clamp(s->trust + 5, -100);
     s->apple = clamp(s->apple + 4, -100);
+  } else if (IS(op, "trial")) {
+    long compost, plain;
+    if (!yields(arg, &compost, &plain))
+      return "invalid";
+    if (!IS(s->place, "garden"))
+      return "unreachable";
+    if (s->energy < 6)
+      return "too tired";
+    s->energy -= 6;
+    strcpy(s->activity, "trial");
+    s->compost = clamp(s->compost + (compost > plain ? 20 :
+                                   compost < plain ? -20 : 0), -100);
+  } else if (IS(op, "cultivate")) {
+    /* The operator offers the opportunity; the character chooses treatment. */
+    if (*arg)
+      return "invalid";
+    if (!IS(s->place, "garden"))
+      return "unreachable";
+    if (s->energy < 6)
+      return "too tired";
+    if (s->fruit >= 100)
+      return "unavailable";
+    s->energy -= 6;
+    s->fruit++;
+    strcpy(s->activity, s->compost > 0 ? "compost" : "plain");
   } else if (IS(op, "verify")) {
     if (IS(arg, "compost increased yield"))
       s->compost = clamp(s->compost + 70, -100);
