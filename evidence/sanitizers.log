@@ -1,0 +1,33 @@
+UpdateCTestConfiguration  from :/workspace/scratch/d1f90ab72c00/repo/build-sanitize/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/d1f90ab72c00/repo/build-sanitize/DartConfiguration.tcl
+Test project /workspace/scratch/d1f90ab72c00/repo/build-sanitize
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: contracts
+
+1: Test command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 "/workspace/scratch/d1f90ab72c00/repo/tests/check.py" "/workspace/scratch/d1f90ab72c00/repo/build-sanitize/control-npc"
+1: Working Directory: /workspace/scratch/d1f90ab72c00/repo/build-sanitize
+1: Test timeout computed to be: 1500
+1: metric prompt=100 retrieval_ms=0.995 ttft_ms=0.76 tps=0.00 generated=0
+1: metric prompt=100 retrieval_ms=0.647 ttft_ms=0.47 tps=0.00 generated=0
+1: metric prompt=100 retrieval_ms=0.783 ttft_ms=1.32 tps=0.00 generated=0
+1: metric prompt=100 retrieval_ms=2.832 ttft_ms=0.92 tps=0.00 generated=0
+1: metric prompt=100 retrieval_ms=4.095 ttft_ms=1.40 tps=0.00 generated=0
+1: metric prompt=100 retrieval_ms=0.656 ttft_ms=0.39 tps=0.00 generated=0
+1: metric prompt=100 retrieval_ms=0.549 ttft_ms=2.09 tps=0.00 generated=0
+1: metric prompt=100 retrieval_ms=0.681 ttft_ms=0.48 tps=0.00 generated=0
+1: metric prompt=100 retrieval_ms=0.688 ttft_ms=0.60 tps=0.00 generated=0
+1: routines ['eat', 'idle', 'move', 'rest', 'socialize', 'work']
+1: restart, replay, evidence, isolation, rejection, idempotence OK
+1: HTTP stub: adversarial speech, isolation, correction, removal, restoration, context overflow, malformed SSE, partial stream and offline recovery OK
+1: Receipt continuity, negative evidence, clamping and event immutability OK
+1/1 Test #1: contracts ........................   Passed    1.10 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.10 sec

@@ -1,0 +1,7 @@
+build*/
+*.sqlite*
+*.gguf
+__pycache__/
+server.log
+ratings.csv
+key.csv

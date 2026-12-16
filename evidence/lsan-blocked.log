@@ -1,0 +1,42 @@
+UpdateCTestConfiguration  from :/workspace/scratch/d1f90ab72c00/repo/build-sanitize/DartConfiguration.tcl
+Parse Config file:/workspace/scratch/d1f90ab72c00/repo/build-sanitize/DartConfiguration.tcl
+Test project /workspace/scratch/d1f90ab72c00/repo/build-sanitize
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: contracts
+
+1: Test command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 "/workspace/scratch/d1f90ab72c00/repo/tests/check.py" "/workspace/scratch/d1f90ab72c00/repo/build-sanitize/control-npc"
+1: Working Directory: /workspace/scratch/d1f90ab72c00/repo/build-sanitize
+1: Test timeout computed to be: 1500
+1: ==104==LeakSanitizer has encountered a fatal error.
+1: ==104==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+1: ==104==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+1: Traceback (most recent call last):
+1:   File "/workspace/scratch/d1f90ab72c00/repo/tests/check.py", line 16, in <module>
+1:     start = state()
+1:             ^^^^^^^
+1:   File "/workspace/scratch/d1f90ab72c00/repo/tests/check.py", line 14, in state
+1:     return json.loads(play("state")[-1])
+1:                       ^^^^^^^^^^^^^
+1:   File "/workspace/scratch/d1f90ab72c00/repo/tests/check.py", line 7, in play
+1:     return subprocess.check_output(
+1:            ^^^^^^^^^^^^^^^^^^^^^^^^
+1:   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+1:     return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+1:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1:   File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+1:     raise CalledProcessError(retcode, process.args,
+1: subprocess.CalledProcessError: Command '['/workspace/scratch/d1f90ab72c00/repo/build-sanitize/control-npc', '--db', '/tmp/tmphbr696_t/test']' returned non-zero exit status 1.
+1/1 Test #1: contracts ........................***Failed    0.07 sec
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.07 sec
+
+The following tests FAILED:
+	  1 - contracts (Failed)

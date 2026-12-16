@@ -1,0 +1,9 @@
+live 32 events verified, snapshots contiguous, dialogue state unchanged
+lesion 38 events verified, snapshots contiguous, dialogue state unchanged
+control 8 events verified, snapshots contiguous, dialogue state unchanged
+equal 8 events verified, snapshots contiguous, dialogue state unchanged
+persona 8 events verified, snapshots contiguous, dialogue state unchanged
+retrieval 8 events verified, snapshots contiguous, dialogue state unchanged
+Equal and Control have identical event snapshots
+resident_a 11 persisted exchanges, no cross-code text. Correct code on restart: True and under contradiction: False
+resident_b 11 persisted exchanges, no cross-code text. Correct code on restart: True and under contradiction: False

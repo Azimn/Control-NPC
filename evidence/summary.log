@@ -1,0 +1,10 @@
+live_bytes 86016
+system_peak_KiB 4229696 client_peak_KiB 12032
+['VmHWM:\t 1863508 kB', 'VmRSS:\t 1863508 kB']
+server_cpu_seconds 610.25
+turns 37 exact repeat occurrences (includes repeated tasks) 4
+prompt min/median/max 92.0 235.0 373.0
+retrieval_ms min/median/max 0.011 0.47 2.074
+ttft_ms min/median/max 1349.13 2928.69 4290.97
+tps min/median/max 11.78 15.04 18.04
+generated min/median/max 4.0 20.0 54.0
