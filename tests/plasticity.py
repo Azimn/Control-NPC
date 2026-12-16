@@ -85,7 +85,9 @@ with tempfile.TemporaryDirectory() as tmp:
             if score is not None:
                 dst.execute("update states set data=json_set(data,'$.compost',?) where c='resident_a'", (score,))
         return save
-    sham, lesion, restored = fork("sham"), fork("lesion", -25), fork("restored", 15, lesion)
+    sham = fork("sham")
+    lesion = fork("lesion", -25)
+    restored = fork("restored", 15, lesion)
     for save, treatment in [(sham,"compost"),(lesion,"plain"),(restored,"compost")]:
         result = event("probe cultivate", save=save)
         assert result["activity"] == treatment
