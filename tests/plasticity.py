@@ -75,14 +75,14 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # Each intervention starts from the identical post-learning snapshot.
     # These are isolated experimental DB copies, not legitimate game events.
-    def fork(name, score=None):
+    def fork(name, score=None, source=db):
         save = Path(tmp) / name
-        with sqlite3.connect(db) as src, sqlite3.connect(save) as dst:
+        with sqlite3.connect(source) as src, sqlite3.connect(save) as dst:
             src.backup(dst)
             if score is not None:
                 dst.execute("update states set data=json_set(data,'$.compost',?) where c='resident_a'", (score,))
         return save
-    sham, lesion, restored = fork("sham"), fork("lesion", -25), fork("restored", 15)
+    sham, lesion, restored = fork("sham"), fork("lesion", -25), fork("restored", 15, lesion)
     for save, treatment in [(sham,"compost"),(lesion,"plain"),(restored,"compost")]:
         result = event("probe cultivate", save=save)
         assert result["activity"] == treatment
