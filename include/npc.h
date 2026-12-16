@@ -15,6 +15,7 @@ typedef struct {
 extern const Resident people[];
 extern const Resident *who;
 extern const char *endpoint, *condition;
+extern const char *dialogue, *model_template;
 extern sqlite3 *db;
 typedef sqlite3_stmt Stmt;
 Stmt *query(const char *sql, ...);
