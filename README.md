@@ -1,4 +1,4 @@
-# Control-NPC 0.1
+# Control-NPC 0.2 (experimental branch)
 
 A small C99 game simulation with SQLite saves and a separate CPU llama.cpp server. Iris tends an orchard. Pax repairs clocks. One server speaks for both. Each has an independent timeline, pantry, visitor relationship, knowledge and conversation history. This is an experimental control. Read [the evidence](RESULTS.md) before drawing conclusions about character fidelity.
 
@@ -90,3 +90,30 @@ bash bench/measure.sh ../llama.cpp/build/bin/llama-server ../q.gguf build/contro
 Use a separate save per condition. Persona sees only identity and current speech. Retrieval adds facts, observations and dialogue. Control adds computed state. Equal imports the same post-event snapshots from the control run without invoking transitions. The runner supplies its frames table. The same harness events are recorded for all conditions, with state hidden from the first two prompts. Hold the fixtures and settings fixed when comparing another engine.
 
 Run the audit on your own output before deleting its temporary saves. The archived JSONL files preserve the console output, while their temporary paths belong to the original run. The blind utility creates ratings.csv and key.csv exclusively in the working directory. Keep the key away from raters. Rate conversational naturalness before disclosing the answer key for fact checks. The reference observations are an indigo vase, garden, approval 45 and a measured yield increase. No human ratings are included here.
+
+## Bounded personality plasticity (experimental)
+
+See [the v0.2 protocol](PLASTICITY.md). The original v0.1 results remain historical and must not be attributed to v0.2.
+
+The experiment uses the existing compost approval score rather than adding a cognitive subsystem. Trusted paired trial observations update approval in bounded increments. A cultivation opportunity elicits a treatment decision without requiring a model. Dialogue and model output cannot write the preference.
+
+```text
+move invite garden
+first cultivate
+trial1 trial 3 1
+trial2 trial 4 1
+state
+second cultivate
+receipts
+quit
+```
+
+The arguments to `trial` are externally observed compost and plain-treatment yields (integers from 0 to 100, in that order). These are trusted experiment inputs, not claims extracted from dialogue. The `cultivate` operation chooses its own treatment; it takes no argument.
+
+For the actual model-swap experiment, launch two distinct compatible local model servers and run:
+
+```sh
+python3 bench/model_swap.py build/control-npc http://127.0.0.1:8080 http://127.0.0.1:8081 --label-a MODEL_A --label-b MODEL_B > swap.json
+```
+
+Replace the labels with actual model revisions and record backend revision, quantization and settings separately. The output records raw responses and state/action checks, not human judgments of conversational fidelity. No real-model v0.2 result is claimed until this is executed.
