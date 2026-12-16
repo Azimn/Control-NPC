@@ -34,8 +34,10 @@ char *context(State s, const char *message, int depth) {
   if (!strcmp(condition, "control") || !strcmp(condition, "equal"))
     sqlite3_str_appendf(b,
                         "Current state (compost is approval, apple is liking, "
-                        "social is unmet need): %s\n",
-                        state);
+                        "social is unmet need): %s\n"
+                        "Cultivation preference: %s. This is the current learned preference, "
+                        "not a permanent identity trait.\n",
+                        state, s.compost > 0 ? "compost" : "plain");
   if (depth && strcmp(condition, "persona")) {
     char token[41];
     const char *p = message;
@@ -63,7 +65,7 @@ char *context(State s, const char *message, int depth) {
       q = query(
           "select replace(json_array(op,arg,after->>'activity'),'<','\\u003c') "
           "from events where c=? "
-          "and result='ok' and op in ('offer','verify','tick','invite') order "
+          "and result='ok' and op in ('offer','verify','tick','invite','trial','cultivate') order "
           "by rowid desc limit 3",
           who->id);
       while (row(q))
