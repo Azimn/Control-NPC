@@ -64,7 +64,11 @@ jobs:
               source ../convert-env/bin/activate
               pip install -r ../llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
               pip install huggingface_hub
-              rev=$(python -c 'from huggingface_hub import model_info; import sys; print(model_info(sys.argv[1]).sha)' "$repo")
+              if [ "$MODEL" = smol-stock ]; then
+                rev=a10cc1512eabd3dde888204e902eca88bddb4951
+              else
+                rev=553acf29d05de68746789b20df96adc5c1da1ea6
+              fi
               python -c 'from huggingface_hub import snapshot_download; import sys; snapshot_download(sys.argv[1], revision=sys.argv[2], local_dir="../source-model", allow_patterns=["*.json","*.safetensors","*.model","*.txt"], ignore_patterns=["adapter/*","onnx/*"])' "$repo" "$rev"
               printf '%s\n' "$repo" "$rev" "$template" > evidence-live/model-source.txt
               cp ../source-model/tokenizer_config.json evidence-live/tokenizer-config-original.json
@@ -103,7 +107,7 @@ jobs:
           echo "MODEL_LABEL=$repo@$rev" >> "$GITHUB_ENV"
           echo "MODEL_TEMPLATE=$template" >> "$GITHUB_ENV"
       - name: Execute real multi-turn comparisons
-        run: python3 bench/conversation.py build/control-npc ../llama.cpp/build/bin/llama-server ../model.gguf --label "$MODEL_LABEL" --template "$MODEL_TEMPLATE" --output evidence-live
+        run: python3 bench/conversation.py build/control-npc ../llama.cpp/build/bin/llama-server ../model.gguf --label "$MODEL_LABEL" --template "$MODEL_TEMPLATE" --profiles natural compact --output evidence-live
       - name: Preserve complete results, including failures
         if: always()
         uses: actions/upload-artifact@v4
