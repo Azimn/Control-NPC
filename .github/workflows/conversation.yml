@@ -66,6 +66,27 @@ jobs:
               pip install huggingface_hub
               rev=$(python -c 'from huggingface_hub import model_info; import sys; print(model_info(sys.argv[1]).sha)' "$repo")
               python -c 'from huggingface_hub import snapshot_download; import sys; snapshot_download(sys.argv[1], revision=sys.argv[2], local_dir="../source-model", allow_patterns=["*.json","*.safetensors","*.model","*.txt"], ignore_patterns=["adapter/*","onnx/*"])' "$repo" "$rev"
+              printf '%s\n' "$repo" "$rev" "$template" > evidence-live/model-source.txt
+              cp ../source-model/tokenizer_config.json evidence-live/tokenizer-config-original.json
+              # Transformers used by the pinned converter expects extra_special_tokens
+              # to be a mapping. Newer exports may store a list instead.
+              python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("../source-model/tokenizer_config.json")
+          cfg = json.loads(p.read_text())
+          extra = cfg.get("extra_special_tokens")
+          if isinstance(extra, list):
+              if not all(isinstance(t, str) for t in extra):
+                  raise ValueError("Unexpected extra_special_tokens schema")
+              existing = cfg.get("additional_special_tokens", [])
+              if not isinstance(existing, list):
+                  raise ValueError("Unexpected additional_special_tokens schema")
+              cfg["additional_special_tokens"] = list(dict.fromkeys(existing + extra))
+              cfg.pop("extra_special_tokens")
+              p.write_text(json.dumps(cfg, ensure_ascii=False, indent=2))
+          PY
+              cp ../source-model/tokenizer_config.json evidence-live/tokenizer-config-converted.json
               python ../llama.cpp/convert_hf_to_gguf.py ../source-model --outfile ../model-f16.gguf --outtype f16
               ../llama.cpp/build/bin/llama-quantize ../model-f16.gguf ../model.gguf Q4_K_M
               pip freeze > evidence-live/conversion-dependencies.txt
