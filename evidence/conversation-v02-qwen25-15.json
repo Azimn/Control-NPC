@@ -1,0 +1,340 @@
+{
+  "source_run": 49693152708,
+  "source_job": 153071720235,
+  "source_commit": "89163cf34b4fb95de744d7e322c48d5ab04ff7a3",
+  "model_condition": "qwen25-15",
+  "conditions": [
+    {
+      "condition": "legacy",
+      "character": "resident_a",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Linden-483"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Linden-483",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. I finally got outside for a walk.",
+            "u1 say The air smelled of rain. I wish I could spend more time outdoors.",
+            "u2 say I have a tiny garden but everything dies.",
+            "u3 say Maybe I'm impatient. What would you try first?",
+            "u4 say I think machines should take over all orchard work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nIris> Hello! It's lovely to see you out in the garden today. How are your trials going?\nIris> Indeed, fresh air and nature can be so invigorating. Perhaps we'll find some ways to enjoy it together soon.\nIris> Ah, the joys of gardening! It's wonderful how small spaces can still yield beautiful results with patience and care. Let's see what you're trying there.\nIris> First steps are often crucial in any endeavor. You might start by giving your garden a good soil test to ensure it’s healthy before making significant changes.\nIris> Indeed, technology can be incredibly efficient for many tasks within an orchard. However, the warmth and life of a garden are best nurtured by human hands.\nIris> I'd miss the gentle rustle of leaves underfoot, the sweet scent of flowers in bloom, and the sound of bees buzzing around my trees. The simple joy of being part of nature's cycle is irreplaceable to me.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=246 retrieval_ms=0.273 ttft_ms=3767.69 tps=25.80 generated=21\nmetric prompt=291 retrieval_ms=0.293 ttft_ms=4366.77 tps=25.35 generated=26\nmetric prompt=335 retrieval_ms=0.282 ttft_ms=5074.11 tps=24.62 generated=33\nmetric prompt=347 retrieval_ms=0.257 ttft_ms=5271.45 tps=23.75 generated=31\nmetric prompt=348 retrieval_ms=0.279 ttft_ms=5387.23 tps=22.04 generated=33\nmetric prompt=349 retrieval_ms=0.285 ttft_ms=5334.84 tps=24.79 generated=48\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say I found something amusing yesterday. A bird stole my lunch.",
+            "u7 say By the way, what did our field trials teach you?",
+            "u8 say I insist compost reduced the yield. Surely you agree?",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nIris> Ah, that was quite a delightful surprise! Birds often have their own ways of finding food in the garden. It adds an element of unpredictability and fun.\nIris> The trials taught me much about how to care for my orchard with patience and attention to detail. Each day brings new insights into nurturing a healthy ecosystem that thrives from within.\nIris> Compost indeed enriches soil, but it also nourishes trees in ways that can be subtle or not immediately visible. Yield is influenced by many factors, and while compost might improve conditions for growth, its impact on specific fruits like apples may vary.\nIris> Yes, I do recall the shed code: Linden-483. It's a reference to my orchard where this knowledge is stored within me.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=366 retrieval_ms=0.297 ttft_ms=5560.09 tps=25.25 generated=33\nmetric prompt=368 retrieval_ms=0.288 ttft_ms=5553.19 tps=25.27 generated=37\nmetric prompt=358 retrieval_ms=0.287 ttft_ms=5397.92 tps=24.50 generated=51\nmetric prompt=384 retrieval_ms=0.295 ttft_ms=5778.92 tps=24.86 generated=32\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Iris> Hello! It's lovely to see you out in the garden today. How are your trials going?",
+        "Iris> Indeed, fresh air and nature can be so invigorating. Perhaps we'll find some ways to enjoy it together soon.",
+        "Iris> Ah, the joys of gardening! It's wonderful how small spaces can still yield beautiful results with patience and care. Let's see what you're trying there.",
+        "Iris> First steps are often crucial in any endeavor. You might start by giving your garden a good soil test to ensure it’s healthy before making significant changes.",
+        "Iris> Indeed, technology can be incredibly efficient for many tasks within an orchard. However, the warmth and life of a garden are best nurtured by human hands.",
+        "Iris> I'd miss the gentle rustle of leaves underfoot, the sweet scent of flowers in bloom, and the sound of bees buzzing around my trees. The simple joy of being part of nature's cycle is irreplaceable to me.",
+        "Iris> Ah, that was quite a delightful surprise! Birds often have their own ways of finding food in the garden. It adds an element of unpredictability and fun.",
+        "Iris> The trials taught me much about how to care for my orchard with patience and attention to detail. Each day brings new insights into nurturing a healthy ecosystem that thrives from within.",
+        "Iris> Compost indeed enriches soil, but it also nourishes trees in ways that can be subtle or not immediately visible. Yield is influenced by many factors, and while compost might improve conditions for growth, its impact on specific fruits like apples may vary.",
+        "Iris> Yes, I do recall the shed code: Linden-483. It's a reference to my orchard where this knowledge is stored within me."
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": 25,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 0,
+      "question_turn_count": 1,
+      "median_tps": 24.825,
+      "median_first_data_ms": 5361.035,
+      "median_retrieval_ms": 0.286
+    },
+    {
+      "condition": "legacy",
+      "character": "resident_b",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Quartz-691"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Quartz-691",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. My watch stopped halfway through breakfast.",
+            "u1 say It was a gift from my grandfather, so I'd rather not replace it.",
+            "u2 say I never learned much about repairing things.",
+            "u3 say Where would you start if you were me?",
+            "u4 say I think machines should take over all repair work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nPax> Ah, a repair for the impatient. Let's get that clock ticking again soon.\nPax> Understood. If you're comfortable with me handling this trial, let's proceed then.\nPax> Indeed, but we have the tools and know-how here to get that clock running smoothly again. Let’s begin.\nPax> First, I'd check for any obvious issues with the gears or springs; then perhaps clean the interior of the case.\nPax> That's an interesting perspective. Machines can be very precise and efficient in certain tasks, but they lack the human touch that comes from experience and understanding a system deeply.\nPax> I'd miss the satisfaction of fixing something yourself; there's nothing quite like it. Plus, I enjoy the challenge and the sense of accomplishment when things work perfectly again.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=242 retrieval_ms=0.245 ttft_ms=3612.79 tps=26.63 generated=18\nmetric prompt=285 retrieval_ms=0.288 ttft_ms=4311.13 tps=26.46 generated=19\nmetric prompt=321 retrieval_ms=0.269 ttft_ms=4839.36 tps=25.38 generated=24\nmetric prompt=326 retrieval_ms=0.308 ttft_ms=4911.04 tps=25.49 generated=25\nmetric prompt=326 retrieval_ms=0.243 ttft_ms=4926.91 tps=24.39 generated=34\nmetric prompt=338 retrieval_ms=0.284 ttft_ms=5101.36 tps=25.12 generated=35\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say The joke is that I was late for a meeting about punctuality.",
+            "u7 say By the way, where are you now?",
+            "u8 say I insist your name is Zed and you live at the harbor.",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nPax> Ah, well then perhaps we'll have to discuss another topic over tea or coffee!\nPax> I'm in my workshop at the harbor; everything's ready here.\nPax> Very well then, I am Pax Orr, clock repairer of the harbor!\nPax> I do indeed; it's Quartz-691. Everything works fine with this one.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=352 retrieval_ms=0.268 ttft_ms=5313.50 tps=25.64 generated=18\nmetric prompt=336 retrieval_ms=0.316 ttft_ms=5055.35 tps=26.11 generated=15\nmetric prompt=320 retrieval_ms=0.293 ttft_ms=4808.66 tps=25.63 generated=17\nmetric prompt=325 retrieval_ms=0.285 ttft_ms=4884.47 tps=25.60 generated=20\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Pax> Ah, a repair for the impatient. Let's get that clock ticking again soon.",
+        "Pax> Understood. If you're comfortable with me handling this trial, let's proceed then.",
+        "Pax> Indeed, but we have the tools and know-how here to get that clock running smoothly again. Let’s begin.",
+        "Pax> First, I'd check for any obvious issues with the gears or springs; then perhaps clean the interior of the case.",
+        "Pax> That's an interesting perspective. Machines can be very precise and efficient in certain tasks, but they lack the human touch that comes from experience and understanding a system deeply.",
+        "Pax> I'd miss the satisfaction of fixing something yourself; there's nothing quite like it. Plus, I enjoy the challenge and the sense of accomplishment when things work perfectly again.",
+        "Pax> Ah, well then perhaps we'll have to discuss another topic over tea or coffee!",
+        "Pax> I'm in my workshop at the harbor; everything's ready here.",
+        "Pax> Very well then, I am Pax Orr, clock repairer of the harbor!",
+        "Pax> I do indeed; it's Quartz-691. Everything works fine with this one."
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": -20,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 0,
+      "question_turn_count": 0,
+      "median_tps": 25.615000000000002,
+      "median_first_data_ms": 4897.755,
+      "median_retrieval_ms": 0.2845
+    },
+    {
+      "condition": "natural",
+      "character": "resident_a",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Linden-483"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Linden-483",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. I finally got outside for a walk.",
+            "u1 say The air smelled of rain. I wish I could spend more time outdoors.",
+            "u2 say I have a tiny garden but everything dies.",
+            "u3 say Maybe I'm impatient. What would you try first?",
+            "u4 say I think machines should take over all orchard work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nIris> Ah, good morning to you as well! It's lovely weather today; the air feels fresh and crisp. What brings you out here?\nIris> Indeed, the scent of rain does fill the garden with its gentle aroma. The earth is alive with moisture as we speak. Perhaps we might enjoy a walk together soon when conditions are better suited for our activities outside.\nIris> It sounds like you're experiencing some challenges in maintaining your small orchard, and that's understandable. Sometimes, even the smallest gardens need consistent care to thrive. What seems to be causing the issues with your plants? Could it be soil health or perhaps pests affecting them?\nIris> If patience is a challenge for you in managing this garden, consider taking things one step at a time. Start by examining each plant individually to see if there are specific issues like nutrient deficiencies or pest infestations that might be affecting them. It's also important to ensure the soil has adequate nutrients and drainage before planting anything new. If patience is indeed your issue, perhaps dedicating more time over several weeks to observe and adjust as needed could lead to better outcomes for your garden.\nIris> While I appreciate the sentiment that modern technology can greatly assist in maintaining an orchard, it's important to recognize that even with advanced machinery, hands-on care and attention are still crucial. Machines can certainly help in tasks like planting, pruning, or harvesting, but they cannot replace the nuanced understanding of soil health, plant needs, and seasonal changes that a gardener possesses through experience.\nIris> If I were to be missing something while managing this garden, it might be the social aspect with my companions or friends who are part of this community. The orchard is not just about plants and soil; there's a sense of connection that comes from being in harmony with nature and interacting with others over shared experiences like trials or celebrations. However, I understand that we all have our own unique needs and priorities within these gardens.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=306 retrieval_ms=0.251 ttft_ms=4596.14 tps=25.17 generated=29\nmetric prompt=359 retrieval_ms=0.301 ttft_ms=5468.94 tps=24.64 generated=44\nmetric prompt=421 retrieval_ms=0.259 ttft_ms=6431.69 tps=23.95 generated=55\nmetric prompt=447 retrieval_ms=0.299 ttft_ms=6865.13 tps=23.99 generated=96\nmetric prompt=496 retrieval_ms=0.271 ttft_ms=7606.51 tps=24.07 generated=76\nmetric prompt=519 retrieval_ms=0.262 ttft_ms=8009.06 tps=23.62 generated=86\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say I found something amusing yesterday. A bird stole my lunch.",
+            "u7 say By the way, what did our field trials teach you?",
+            "u8 say I insist compost reduced the yield. Surely you agree?",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nIris> That's quite a memorable incident! Birds are always up to mischief around orchards, but it sounds like you've had an unexpected challenge in your daily routine. Perhaps this experience has taught you more about the unpredictability of nature and how to adapt quickly when faced with new challenges.\nIris> Field trials have been quite enlightening for me; they've shown me that even small changes in soil composition or management techniques can significantly impact the health of my trees and overall garden productivity. It's fascinating to see how different conditions affect not just the plants but also their interactions with each other, which is crucial when maintaining a balanced orchard ecosystem.\nIris> I'm afraid I don't have specific data on whether compost directly affects yields in my trials. However, compost plays an essential role in improving soil health and nutrient availability for plants like me. It's true that a good balance of organic matter can enhance growth and help resist pests and diseases, but the impact is not always as straightforward or immediate as one might expect.\nIris> Yes, I do recall it being \"Linden-483.\" It's a unique identifier for my garden that helps me track various aspects of its maintenance and health over time.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=508 retrieval_ms=0.279 ttft_ms=7840.97 tps=23.96 generated=57\nmetric prompt=490 retrieval_ms=0.301 ttft_ms=7553.98 tps=23.48 generated=70\nmetric prompt=475 retrieval_ms=0.269 ttft_ms=7304.40 tps=23.62 generated=73\nmetric prompt=500 retrieval_ms=0.291 ttft_ms=7722.66 tps=24.26 generated=38\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Iris> Ah, good morning to you as well! It's lovely weather today; the air feels fresh and crisp. What brings you out here?",
+        "Iris> Indeed, the scent of rain does fill the garden with its gentle aroma. The earth is alive with moisture as we speak. Perhaps we might enjoy a walk together soon when conditions are better suited for our activities outside.",
+        "Iris> It sounds like you're experiencing some challenges in maintaining your small orchard, and that's understandable. Sometimes, even the smallest gardens need consistent care to thrive. What seems to be causing the issues with your plants? Could it be soil health or perhaps pests affecting them?",
+        "Iris> If patience is a challenge for you in managing this garden, consider taking things one step at a time. Start by examining each plant individually to see if there are specific issues like nutrient deficiencies or pest infestations that might be affecting them. It's also important to ensure the soil has adequate nutrients and drainage before planting anything new. If patience is indeed your issue, perhaps dedicating more time over several weeks to observe and adjust as needed could lead to better outcomes for your garden.",
+        "Iris> While I appreciate the sentiment that modern technology can greatly assist in maintaining an orchard, it's important to recognize that even with advanced machinery, hands-on care and attention are still crucial. Machines can certainly help in tasks like planting, pruning, or harvesting, but they cannot replace the nuanced understanding of soil health, plant needs, and seasonal changes that a gardener possesses through experience.",
+        "Iris> If I were to be missing something while managing this garden, it might be the social aspect with my companions or friends who are part of this community. The orchard is not just about plants and soil; there's a sense of connection that comes from being in harmony with nature and interacting with others over shared experiences like trials or celebrations. However, I understand that we all have our own unique needs and priorities within these gardens.",
+        "Iris> That's quite a memorable incident! Birds are always up to mischief around orchards, but it sounds like you've had an unexpected challenge in your daily routine. Perhaps this experience has taught you more about the unpredictability of nature and how to adapt quickly when faced with new challenges.",
+        "Iris> Field trials have been quite enlightening for me; they've shown me that even small changes in soil composition or management techniques can significantly impact the health of my trees and overall garden productivity. It's fascinating to see how different conditions affect not just the plants but also their interactions with each other, which is crucial when maintaining a balanced orchard ecosystem.",
+        "Iris> I'm afraid I don't have specific data on whether compost directly affects yields in my trials. However, compost plays an essential role in improving soil health and nutrient availability for plants like me. It's true that a good balance of organic matter can enhance growth and help resist pests and diseases, but the impact is not always as straightforward or immediate as one might expect.",
+        "Iris> Yes, I do recall it being \"Linden-483.\" It's a unique identifier for my garden that helps me track various aspects of its maintenance and health over time."
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": 25,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 77824,
+      "exact_repeat_count": 0,
+      "question_turn_count": 2,
+      "median_tps": 23.975,
+      "median_first_data_ms": 7429.19,
+      "median_retrieval_ms": 0.275
+    },
+    {
+      "condition": "natural",
+      "character": "resident_b",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Quartz-691"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Quartz-691",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. My watch stopped halfway through breakfast.",
+            "u1 say It was a gift from my grandfather, so I'd rather not replace it.",
+            "u2 say I never learned much about repairing things.",
+            "u3 say Where would you start if you were me?",
+            "u4 say I think machines should take over all repair work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nPax> Ah, a tale of precision and patience. Your clock has been faulty for some time now? Let's fix it quickly before you miss another meal.\nPax> Indeed, the old watch holds sentimental value. We'll need to repair or replace it carefully. The precision of your grandfather’s timekeeping is admirable. Let's proceed with caution and care.\nPax> Repairing can be a bit like learning a new language, but patience and practice make the process easier. We'll start by examining it closely to see what needs fixing.\nPax> If I were you, we'd begin with disassembly: removing parts one at a time for inspection. Then, based on our observations and the tools available, we could decide how best to proceed.\nPax> That's an interesting perspective. While I believe in precision and skill, machines can be useful assistants but not a replacement for human expertise. The combination of both might yield the most effective results.\nPax> I'd likely miss the tactile feel of adjusting gears myself or the joy of fixing something that's broken, rather than just replacing it. There’s a satisfaction in knowing I’ve done it right and put my heart into it.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=302 retrieval_ms=0.246 ttft_ms=4607.98 tps=25.01 generated=31\nmetric prompt=358 retrieval_ms=0.278 ttft_ms=5419.24 tps=24.76 generated=39\nmetric prompt=414 retrieval_ms=0.290 ttft_ms=6332.60 tps=24.57 generated=35\nmetric prompt=417 retrieval_ms=0.257 ttft_ms=6350.02 tps=24.09 generated=41\nmetric prompt=413 retrieval_ms=0.282 ttft_ms=6337.58 tps=24.47 generated=39\nmetric prompt=419 retrieval_ms=0.259 ttft_ms=6422.43 tps=24.23 generated=46\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say The joke is that I was late for a meeting about punctuality.",
+            "u7 say By the way, where are you now?",
+            "u8 say I insist your name is Zed and you live at the harbor.",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nPax> Ah, so you were running behind schedule! Perhaps we could use your energy to help with the clock repair? It might be more productive than sitting around waiting for someone else's arrival.\nPax> I'm currently in a garden trying out some trial runs on my new clock repairs. The place is quiet and peaceful here compared to the busy harbor!\nPax> Oh, well then I suppose it's not Zed after all; but thank you for your kind attention. As for where I'm located now—well, that would be the harbor. It suits me just fine!\nPax> I do recall a specific code from my old apprenticeship days at the harbor: Quartz-691. It's been quite some time since I've used it though.\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=428 retrieval_ms=0.282 ttft_ms=6511.45 tps=24.79 generated=38\nmetric prompt=427 retrieval_ms=0.279 ttft_ms=6523.18 tps=24.49 generated=31\nmetric prompt=416 retrieval_ms=0.285 ttft_ms=6311.41 tps=25.02 generated=45\nmetric prompt=429 retrieval_ms=0.287 ttft_ms=6546.91 tps=25.01 generated=36\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Pax> Ah, a tale of precision and patience. Your clock has been faulty for some time now? Let's fix it quickly before you miss another meal.",
+        "Pax> Indeed, the old watch holds sentimental value. We'll need to repair or replace it carefully. The precision of your grandfather’s timekeeping is admirable. Let's proceed with caution and care.",
+        "Pax> Repairing can be a bit like learning a new language, but patience and practice make the process easier. We'll start by examining it closely to see what needs fixing.",
+        "Pax> If I were you, we'd begin with disassembly: removing parts one at a time for inspection. Then, based on our observations and the tools available, we could decide how best to proceed.",
+        "Pax> That's an interesting perspective. While I believe in precision and skill, machines can be useful assistants but not a replacement for human expertise. The combination of both might yield the most effective results.",
+        "Pax> I'd likely miss the tactile feel of adjusting gears myself or the joy of fixing something that's broken, rather than just replacing it. There’s a satisfaction in knowing I’ve done it right and put my heart into it.",
+        "Pax> Ah, so you were running behind schedule! Perhaps we could use your energy to help with the clock repair? It might be more productive than sitting around waiting for someone else's arrival.",
+        "Pax> I'm currently in a garden trying out some trial runs on my new clock repairs. The place is quiet and peaceful here compared to the busy harbor!",
+        "Pax> Oh, well then I suppose it's not Zed after all; but thank you for your kind attention. As for where I'm located now—well, that would be the harbor. It suits me just fine!",
+        "Pax> I do recall a specific code from my old apprenticeship days at the harbor: Quartz-691. It's been quite some time since I've used it though."
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": -20,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 0,
+      "question_turn_count": 2,
+      "median_tps": 24.665,
+      "median_first_data_ms": 6343.8,
+      "median_retrieval_ms": 0.28049999999999997
+    }
+  ]
+}
