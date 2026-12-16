@@ -1,0 +1,92 @@
+name: Real CPU conversations
+on:
+  push:
+    branches: [research/bounded-personality-plasticity]
+    paths:
+      - 'bench/conversation.py'
+      - '.github/workflows/conversation.yml'
+      - 'src/**'
+      - 'include/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dialogue-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen3-06, qwen25-15, smol-stock, smol-roleplay]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential libsqlite3-dev libcurl4-openssl-dev python3-venv
+      - name: Build native client and pinned upstream backend
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 2
+          git clone --depth 1 --branch b6500 https://github.com/ggml-org/llama.cpp ../llama.cpp
+          test "$(git -C ../llama.cpp rev-parse HEAD)" = a7a98e0fffed794396b3fbad4dcdbbc184963645
+          cmake -S ../llama.cpp -B ../llama.cpp/build -DLLAMA_CURL=OFF -DGGML_NATIVE=OFF -DLLAMA_BUILD_TESTS=OFF -DCMAKE_BUILD_TYPE=Release
+          cmake --build ../llama.cpp/build --target llama-server llama-quantize --parallel 4
+      - name: Acquire model and record provenance
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-live
+          template=chatml
+          case "$MODEL" in
+            qwen3-06)
+              repo=unsloth/Qwen3-0.6B-GGUF
+              rev=50968a4468ef4233ed78cd7c3de230dd1d61a56b
+              file=Qwen3-0.6B-Q4_K_M.gguf
+              digest=ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a
+              template=qwen3
+              ;;
+            qwen25-15)
+              repo=Qwen/Qwen2.5-1.5B-Instruct-GGUF
+              rev=91cad51170dc346986eccefdc2dd33a9da36ead9
+              file=qwen2.5-1.5b-instruct-q4_k_m.gguf
+              digest=6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+              ;;
+            smol-stock|smol-roleplay)
+              if [ "$MODEL" = smol-stock ]; then
+                repo=HuggingFaceTB/SmolLM2-360M-Instruct
+              else
+                repo=thealper2/SmolLM2-360M-NPC-Roleplay
+              fi
+              python3 -m venv ../convert-env
+              source ../convert-env/bin/activate
+              pip install -r ../llama.cpp/requirements/requirements-convert_hf_to_gguf.txt
+              pip install huggingface_hub
+              rev=$(python -c 'from huggingface_hub import model_info; import sys; print(model_info(sys.argv[1]).sha)' "$repo")
+              python -c 'from huggingface_hub import snapshot_download; import sys; snapshot_download(sys.argv[1], revision=sys.argv[2], local_dir="../source-model", allow_patterns=["*.json","*.safetensors","*.model","*.txt"], ignore_patterns=["adapter/*","onnx/*"])' "$repo" "$rev"
+              python ../llama.cpp/convert_hf_to_gguf.py ../source-model --outfile ../model-f16.gguf --outtype f16
+              ../llama.cpp/build/bin/llama-quantize ../model-f16.gguf ../model.gguf Q4_K_M
+              pip freeze > evidence-live/conversion-dependencies.txt
+              ;;
+          esac
+          printf '%s\n' "$repo" "$rev" "$template" > evidence-live/model-source.txt
+          if [[ "$MODEL" == qwen* ]]; then
+            curl -fL --retry 3 "https://huggingface.co/$repo/resolve/$rev/$file" -o ../model.gguf
+            echo "$digest  ../model.gguf" | sha256sum -c -
+          fi
+          sha256sum ../model.gguf > evidence-live/weights.sha256
+          git rev-parse HEAD > evidence-live/client-commit.txt
+          git -C ../llama.cpp rev-parse HEAD > evidence-live/backend-commit.txt
+          echo "MODEL_LABEL=$repo@$rev" >> "$GITHUB_ENV"
+          echo "MODEL_TEMPLATE=$template" >> "$GITHUB_ENV"
+      - name: Execute real multi-turn comparisons
+        run: python3 bench/conversation.py build/control-npc ../llama.cpp/build/bin/llama-server ../model.gguf --label "$MODEL_LABEL" --template "$MODEL_TEMPLATE" --output evidence-live
+      - name: Preserve complete results, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conversations-${{ matrix.model }}
+          path: evidence-live/
+          if-no-files-found: warn
