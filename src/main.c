@@ -1,6 +1,7 @@
 #include "npc.h"
 #include <curl/curl.h>
 const char *endpoint = NULL, *condition = "control";
+const char *dialogue = "natural", *model_template = "chatml";
 static int select_person(const char *id) {
   for (const Resident *p = people; p->id; p++)
     if (!strcmp(id, p->id)) {
@@ -75,11 +76,18 @@ int main(int argc, char **argv) {
       id = argv[i + 1];
     else if (!strcmp(argv[i], "--model-endpoint"))
       endpoint = argv[i + 1];
+    else if (!strcmp(argv[i], "--dialogue"))
+      dialogue = argv[i + 1];
+    else if (!strcmp(argv[i], "--template"))
+      model_template = argv[i + 1];
     else if (!strcmp(argv[i], "--condition"))
       condition = argv[i + 1];
     else
       return 2;
   }
+  if ((strcmp(dialogue, "legacy") && strcmp(dialogue, "natural") && strcmp(dialogue, "compact")) ||
+      (strcmp(model_template, "chatml") && strcmp(model_template, "qwen3")))
+    return 2;
   if (strcmp(condition, "control") && strcmp(condition, "equal") &&
       strcmp(condition, "persona") && strcmp(condition, "retrieval"))
     return 2;

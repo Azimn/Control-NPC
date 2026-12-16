@@ -5,7 +5,7 @@ with tempfile.TemporaryDirectory() as tmp:
 
     def play(lines, file="test", extra=()):
         return subprocess.check_output(
-            [sys.argv[1], "--db", str(Path(tmp) / file), *extra],
+            [sys.argv[1], "--db", str(Path(tmp) / file), *sys.argv[2:], *extra],
             input=lines.rstrip("\n") + "\n",
             text=True,
         ).splitlines()[1:]
@@ -91,6 +91,11 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     assert json.loads(chat("state")[0]) == start
     assert "R91" not in prompts[-1] and "999" in prompts[-1]
+    if "compact" in sys.argv[2:]:
+        assert "Your name is Iris." in prompts[-1]
+        assert "You are in the room" in prompts[-1]
+        assert "approval -25" in prompts[-1]
+        assert "The visitor\x27s life is not your life" in prompts[-1]
     chat("select resident_b\nf2 fact shed=V42\np say shed")
     assert "V42" in prompts[-1] and all(
         x not in prompts[-1] for x in ("Zed", "R91", "amber kettle")

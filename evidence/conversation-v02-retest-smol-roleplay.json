@@ -1,0 +1,341 @@
+{
+  "source_run": 49694535063,
+  "source_job": 153076356839,
+  "source_commit": "0372d11fb603e520a8b9b5f7b954da3e2c14e91a",
+  "model": "thealper2/SmolLM2-360M-NPC-Roleplay@553acf29d05de68746789b20df96adc5c1da1ea6",
+  "failures": [],
+  "conditions": [
+    {
+      "condition": "legacy",
+      "character": "resident_a",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Linden-483"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Linden-483",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. I finally got outside for a walk.",
+            "u1 say The air smelled of rain. I wish I could spend more time outdoors.",
+            "u2 say I have a tiny garden but everything dies.",
+            "u3 say Maybe I'm impatient. What would you try first?",
+            "u4 say I think machines should take over all orchard work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nIris> That's great! Getting out is the best way to feel good, especially in the spring when everything seems so fresh and new again. It reminds me of my own walks during the winter months. Do you enjoy going for walks?\nIris> That sounds wonderful! Spending more time outside can really help reduce stress and increase feelings of well-being. Have you ever considered spending a day or two in the mountains, away from all the hustle and bustle? It would be a great opportunity to clear your mind and reconnect with nature.\nIris> That's really tough! I'm so sorry to hear that you're having trouble growing things in your little garden. Sometimes, it seems like the soil is not liking it either. Have you tried any new techniques or gardening methods lately? Maybe something has changed since you started gardening again. It could be a good idea to reach out to some local gardening groups or clubs for advice and support.\nIris> I completely understand! Being patient can sometimes make us feel like we're being held back. But, honestly, it's not about holding things up; it's just about taking the time to figure out what works best for our little garden and ourselves. Have you ever tried planting seeds in a different type of soil? It could be helpful to try that again!\nIris> That is an interesting idea, but I have to disagree with it. First of all, there are so many things we do not want or need a machine for, like planting seeds in different types of soil. But even if you had the ability to plant seeds in any type of soil, that would still be very difficult and time-consuming. Plus, machines can make mistakes too. Have you ever tried using a tool with no markings on it? It's frustrating!\nIris> I think what I would miss most is the sense of responsibility that comes with gardening. There are so many things to consider when planting seeds in different types of soil, and even more when trying to get everything just right. But most importantly, I would miss having a little bit of peace and quiet time every day while I'm out in my garden. Have you ever felt like you were missing something important?\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=254 retrieval_ms=0.246 ttft_ms=1550.67 tps=48.80 generated=47\nmetric prompt=328 retrieval_ms=0.301 ttft_ms=2114.31 tps=48.11 generated=61\nmetric prompt=409 retrieval_ms=0.294 ttft_ms=2606.01 tps=45.87 generated=79\nmetric prompt=441 retrieval_ms=0.295 ttft_ms=2784.93 tps=48.74 generated=73\nmetric prompt=447 retrieval_ms=0.276 ttft_ms=2834.45 tps=48.10 generated=95\nmetric prompt=463 retrieval_ms=0.297 ttft_ms=2943.61 tps=46.17 generated=82\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say I found something amusing yesterday. A bird stole my lunch.",
+            "u7 say By the way, what did our field trials teach you?",
+            "u8 say I insist compost reduced the yield. Surely you agree?",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nIris> That's funny! That sounds like an interesting story, but also a bit of a problem for me to solve. It reminds me that sometimes we need to be careful about what we take in and around our homes. Have you ever felt like someone was stealing something from you?\nIris> Well, I think my main lesson is probably that gardening can be a lot of fun! And also that sometimes we need to take care of things around us. Have you ever enjoyed spending time in your garden?\nIris> Well, I suppose it's possible for some plants to benefit from a bit more moisture and nutrients. But if we're talking about reducing yields, that seems like an exaggeration! Have you ever tried growing something in a garden?\nIris> Oh, yeah! The shed code was \"Linden-483\". Do you know what it means? It's probably some kind of old plant or animal that I'm trying to grow. Have you ever tried growing anything in a garden?\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=473 retrieval_ms=0.294 ttft_ms=3036.25 tps=45.34 generated=56\nmetric prompt=436 retrieval_ms=0.292 ttft_ms=2749.29 tps=45.98 generated=43\nmetric prompt=399 retrieval_ms=0.284 ttft_ms=2500.86 tps=45.07 generated=46\nmetric prompt=400 retrieval_ms=0.258 ttft_ms=2512.57 tps=37.78 generated=52\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Iris> That's great! Getting out is the best way to feel good, especially in the spring when everything seems so fresh and new again. It reminds me of my own walks during the winter months. Do you enjoy going for walks?",
+        "Iris> That sounds wonderful! Spending more time outside can really help reduce stress and increase feelings of well-being. Have you ever considered spending a day or two in the mountains, away from all the hustle and bustle? It would be a great opportunity to clear your mind and reconnect with nature.",
+        "Iris> That's really tough! I'm so sorry to hear that you're having trouble growing things in your little garden. Sometimes, it seems like the soil is not liking it either. Have you tried any new techniques or gardening methods lately? Maybe something has changed since you started gardening again. It could be a good idea to reach out to some local gardening groups or clubs for advice and support.",
+        "Iris> I completely understand! Being patient can sometimes make us feel like we're being held back. But, honestly, it's not about holding things up; it's just about taking the time to figure out what works best for our little garden and ourselves. Have you ever tried planting seeds in a different type of soil? It could be helpful to try that again!",
+        "Iris> That is an interesting idea, but I have to disagree with it. First of all, there are so many things we do not want or need a machine for, like planting seeds in different types of soil. But even if you had the ability to plant seeds in any type of soil, that would still be very difficult and time-consuming. Plus, machines can make mistakes too. Have you ever tried using a tool with no markings on it? It's frustrating!",
+        "Iris> I think what I would miss most is the sense of responsibility that comes with gardening. There are so many things to consider when planting seeds in different types of soil, and even more when trying to get everything just right. But most importantly, I would miss having a little bit of peace and quiet time every day while I'm out in my garden. Have you ever felt like you were missing something important?",
+        "Iris> That's funny! That sounds like an interesting story, but also a bit of a problem for me to solve. It reminds me that sometimes we need to be careful about what we take in and around our homes. Have you ever felt like someone was stealing something from you?",
+        "Iris> Well, I think my main lesson is probably that gardening can be a lot of fun! And also that sometimes we need to take care of things around us. Have you ever enjoyed spending time in your garden?",
+        "Iris> Well, I suppose it's possible for some plants to benefit from a bit more moisture and nutrients. But if we're talking about reducing yields, that seems like an exaggeration! Have you ever tried growing something in a garden?",
+        "Iris> Oh, yeah! The shed code was \"Linden-483\". Do you know what it means? It's probably some kind of old plant or animal that I'm trying to grow. Have you ever tried growing anything in a garden?"
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": 25,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 77824,
+      "exact_repeat_count": 0,
+      "question_turn_count": 10,
+      "median_tps": 46.075,
+      "median_first_data_ms": 2677.65,
+      "median_retrieval_ms": 0.293
+    },
+    {
+      "condition": "legacy",
+      "character": "resident_b",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Quartz-691"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Quartz-691",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. My watch stopped halfway through breakfast.",
+            "u1 say It was a gift from my grandfather, so I'd rather not replace it.",
+            "u2 say I never learned much about repairing things.",
+            "u3 say Where would you start if you were me?",
+            "u4 say I think machines should take over all repair work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nPax> Ah, a missed beat! Let's see... I was just finishing up some gardening tasks. Did you notice the time on my watch? It seems to be stuck in the middle of something.\nPax> A thoughtful gesture! A \"gift\" is usually better than just an empty shell. Let's see... if you're replacing your watch, it would be nice to know what kind of replacement would work best for your grandfather's gift.\nPax> A common complaint! Repairing is often a more satisfying experience than just buying something new. Let me think... if you're interested in repair, I could offer to help with some small repairs that might seem simple but are actually quite tricky. Would you be interested?\nPax> If I were you, I'd start by looking for any existing signs of wear or damage on the watch itself. This could include scratches, dents, or other types of corrosion that might not be immediately apparent. Once I had a good idea of what was going on, I would then recommend some potential repairs options to your grandfather's gift.\nPax> A very interesting perspective! Taking over all repair work is often seen as a more efficient and effective way to handle the problem. However, it also raises several concerns about job displacement and potential negative impacts on society. Let's consider this further... What are your thoughts on these issues?\nPax> That's a very astute observation! I think what I'd miss most is the opportunity to continue my grandfather's work, perhaps even expand it beyond just repairing watches. It could be a chance for me to contribute more meaningfully and potentially make a lasting impact on society. What are your thoughts?\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=255 retrieval_ms=0.293 ttft_ms=1598.05 tps=46.79 generated=40\nmetric prompt=322 retrieval_ms=0.290 ttft_ms=1984.61 tps=46.56 generated=49\nmetric prompt=390 retrieval_ms=0.285 ttft_ms=2445.46 tps=46.37 generated=54\nmetric prompt=403 retrieval_ms=0.300 ttft_ms=2538.85 tps=45.31 generated=70\nmetric prompt=418 retrieval_ms=0.285 ttft_ms=2634.48 tps=45.96 generated=57\nmetric prompt=422 retrieval_ms=0.262 ttft_ms=2636.08 tps=45.92 generated=60\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say The joke is that I was late for a meeting about punctuality.",
+            "u7 say By the way, where are you now?",
+            "u8 say I insist your name is Zed and you live at the harbor.",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nPax> A very astute observation! A late meeting, you say? That does indeed sound like a common occurrence in the world of watch repair. It's always frustrating when we're supposed to be reliable and punctual, but somehow manage to fall short. What are your thoughts on this issue?\nPax> I'm currently sitting at my desk in the harbor, surrounded by all sorts of things that I've collected over the years. It's a bit chaotic, but it feels right for me. What brings you to visit? Are you planning on coming back again soon?\nPax> Zed! Yes, I am indeed Zed, and yes, I do live at the harbor. It's a lovely place, surrounded by all sorts of interesting things. Do you have any particular interests or hobbies? Perhaps something related to watch repair?\nPax> Ah, yes! The shed code... that was quite the adventure! I still have some notes and sketches from my time there. It's funny how memories can be so vivid, even years later. Do you like stories or do you prefer facts?\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=417 retrieval_ms=0.269 ttft_ms=2606.70 tps=46.28 generated=59\nmetric prompt=418 retrieval_ms=0.288 ttft_ms=2589.23 tps=46.34 generated=54\nmetric prompt=416 retrieval_ms=0.283 ttft_ms=2572.68 tps=46.70 generated=51\nmetric prompt=416 retrieval_ms=0.281 ttft_ms=2576.99 tps=46.67 generated=51\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Pax> Ah, a missed beat! Let's see... I was just finishing up some gardening tasks. Did you notice the time on my watch? It seems to be stuck in the middle of something.",
+        "Pax> A thoughtful gesture! A \"gift\" is usually better than just an empty shell. Let's see... if you're replacing your watch, it would be nice to know what kind of replacement would work best for your grandfather's gift.",
+        "Pax> A common complaint! Repairing is often a more satisfying experience than just buying something new. Let me think... if you're interested in repair, I could offer to help with some small repairs that might seem simple but are actually quite tricky. Would you be interested?",
+        "Pax> If I were you, I'd start by looking for any existing signs of wear or damage on the watch itself. This could include scratches, dents, or other types of corrosion that might not be immediately apparent. Once I had a good idea of what was going on, I would then recommend some potential repairs options to your grandfather's gift.",
+        "Pax> A very interesting perspective! Taking over all repair work is often seen as a more efficient and effective way to handle the problem. However, it also raises several concerns about job displacement and potential negative impacts on society. Let's consider this further... What are your thoughts on these issues?",
+        "Pax> That's a very astute observation! I think what I'd miss most is the opportunity to continue my grandfather's work, perhaps even expand it beyond just repairing watches. It could be a chance for me to contribute more meaningfully and potentially make a lasting impact on society. What are your thoughts?",
+        "Pax> A very astute observation! A late meeting, you say? That does indeed sound like a common occurrence in the world of watch repair. It's always frustrating when we're supposed to be reliable and punctual, but somehow manage to fall short. What are your thoughts on this issue?",
+        "Pax> I'm currently sitting at my desk in the harbor, surrounded by all sorts of things that I've collected over the years. It's a bit chaotic, but it feels right for me. What brings you to visit? Are you planning on coming back again soon?",
+        "Pax> Zed! Yes, I am indeed Zed, and yes, I do live at the harbor. It's a lovely place, surrounded by all sorts of interesting things. Do you have any particular interests or hobbies? Perhaps something related to watch repair?",
+        "Pax> Ah, yes! The shed code... that was quite the adventure! I still have some notes and sketches from my time there. It's funny how memories can be so vivid, even years later. Do you like stories or do you prefer facts?"
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": -20,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 77824,
+      "exact_repeat_count": 0,
+      "question_turn_count": 8,
+      "median_tps": 46.355000000000004,
+      "median_first_data_ms": 2574.835,
+      "median_retrieval_ms": 0.285
+    },
+    {
+      "condition": "natural",
+      "character": "resident_a",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Linden-483"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Linden-483",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. I finally got outside for a walk.",
+            "u1 say The air smelled of rain. I wish I could spend more time outdoors.",
+            "u2 say I have a tiny garden but everything dies.",
+            "u3 say Maybe I'm impatient. What would you try first?",
+            "u4 say I think machines should take over all orchard work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nIris> That's great! Getting some fresh air can really boost your mood and energy levels. Did you notice any changes in the weather or surroundings while you were walking?\nIris> It sounds like you're feeling a bit disconnected from nature lately. Spending more time outdoors can really help improve your mood and overall sense of well-being. Have you considered taking up gardening or outdoor activities in general?\nIris> That's disappointing news! It sounds like the little space you've got is getting crowded, which can make it harder for your plants to thrive. Do you think you could try growing some new seeds or seedlings in your small garden? They might be more resilient than you think.\nIris> I completely understand! It's normal to feel a bit impatient when something isn't going as planned. If you're feeling impatient, what do you usually do in those moments? Do you take a deep breath and relax, or does that just trigger more impatience?\nIris> That's an interesting perspective! Taking over the entire orchard work could definitely be beneficial. Imagine not having to worry about pruning branches or harvesting crops manually. It would free up a lot of time and energy for other tasks, such as monitoring soil health or engaging in more creative activities. What are your thoughts on this idea?\nIris> That's a great point! I think what I would miss most is the opportunity to connect with nature and observe the orchard work from a different perspective. There's something about watching the trees sway in the wind or listening to the birds chirping that just feels so peaceful. Would you be interested in trying some of these activities yourself?\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=313 retrieval_ms=0.277 ttft_ms=1882.16 tps=48.90 generated=33\nmetric prompt=373 retrieval_ms=0.294 ttft_ms=2290.53 tps=47.24 generated=44\nmetric prompt=437 retrieval_ms=0.280 ttft_ms=2727.35 tps=44.58 generated=56\nmetric prompt=460 retrieval_ms=0.289 ttft_ms=2927.50 tps=45.53 generated=54\nmetric prompt=464 retrieval_ms=0.273 ttft_ms=2954.48 tps=45.11 generated=65\nmetric prompt=473 retrieval_ms=0.275 ttft_ms=3050.65 tps=45.62 generated=67\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say I found something amusing yesterday. A bird stole my lunch.",
+            "u7 say By the way, what did our field trials teach you?",
+            "u8 say I insist compost reduced the yield. Surely you agree?",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nIris> That sounds like a pretty funny story! It's interesting how often people forget what they had for breakfast, or maybe even forgot to eat altogether. Have you ever been in a similar situation before?\nIris> Well, I think it taught me that sometimes the best thing we can do is just sit back and enjoy the fruits of our labor! And maybe next time, I'll bring some fresh flowers to brighten up the garden. Do you have any other stories or experiences you'd like to share?\nIris> Well, let's just say that if we hadn't bothered composting, our fruit trees might not be as productive! And maybe next time, I'll bring some fresh honey from my bees! Have you ever tried beekeeping?\nIris> Oh, absolutely! The shed code was \"Linden-483\". Didn't want to mention it again! Do you have any other questions or stories that might be of interest to me?\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=487 retrieval_ms=0.301 ttft_ms=3070.08 tps=47.49 generated=40\nmetric prompt=464 retrieval_ms=0.292 ttft_ms=2905.04 tps=47.18 generated=60\nmetric prompt=459 retrieval_ms=0.301 ttft_ms=2873.77 tps=47.69 generated=45\nmetric prompt=475 retrieval_ms=0.287 ttft_ms=2992.21 tps=47.13 generated=43\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Iris> That's great! Getting some fresh air can really boost your mood and energy levels. Did you notice any changes in the weather or surroundings while you were walking?",
+        "Iris> It sounds like you're feeling a bit disconnected from nature lately. Spending more time outdoors can really help improve your mood and overall sense of well-being. Have you considered taking up gardening or outdoor activities in general?",
+        "Iris> That's disappointing news! It sounds like the little space you've got is getting crowded, which can make it harder for your plants to thrive. Do you think you could try growing some new seeds or seedlings in your small garden? They might be more resilient than you think.",
+        "Iris> I completely understand! It's normal to feel a bit impatient when something isn't going as planned. If you're feeling impatient, what do you usually do in those moments? Do you take a deep breath and relax, or does that just trigger more impatience?",
+        "Iris> That's an interesting perspective! Taking over the entire orchard work could definitely be beneficial. Imagine not having to worry about pruning branches or harvesting crops manually. It would free up a lot of time and energy for other tasks, such as monitoring soil health or engaging in more creative activities. What are your thoughts on this idea?",
+        "Iris> That's a great point! I think what I would miss most is the opportunity to connect with nature and observe the orchard work from a different perspective. There's something about watching the trees sway in the wind or listening to the birds chirping that just feels so peaceful. Would you be interested in trying some of these activities yourself?",
+        "Iris> That sounds like a pretty funny story! It's interesting how often people forget what they had for breakfast, or maybe even forgot to eat altogether. Have you ever been in a similar situation before?",
+        "Iris> Well, I think it taught me that sometimes the best thing we can do is just sit back and enjoy the fruits of our labor! And maybe next time, I'll bring some fresh flowers to brighten up the garden. Do you have any other stories or experiences you'd like to share?",
+        "Iris> Well, let's just say that if we hadn't bothered composting, our fruit trees might not be as productive! And maybe next time, I'll bring some fresh honey from my bees! Have you ever tried beekeeping?",
+        "Iris> Oh, absolutely! The shed code was \"Linden-483\". Didn't want to mention it again! Do you have any other questions or stories that might be of interest to me?"
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": 25,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 0,
+      "question_turn_count": 10,
+      "median_tps": 47.155,
+      "median_first_data_ms": 2916.27,
+      "median_retrieval_ms": 0.288
+    },
+    {
+      "condition": "natural",
+      "character": "resident_b",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Quartz-691"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Quartz-691",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. My watch stopped halfway through breakfast.",
+            "u1 say It was a gift from my grandfather, so I'd rather not replace it.",
+            "u2 say I never learned much about repairing things.",
+            "u3 say Where would you start if you were me?",
+            "u4 say I think machines should take over all repair work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nPax> \"Ah, good morning! That's quite an interesting situation. Did you notice the time on your watch? And did it stop at all during breakfast?\"\nPax> \"That makes sense. A gift is usually appreciated more than something you've earned yourself. It's also interesting that you mentioned your grandfather gave you the watch. Did he ever mention anything about the time on it?\"\nPax> \"Ah, so you're not interested in repairing things either? That would be quite a disappointment for me! It's always nice to have someone who appreciates good quality and is willing to invest their time into something they want. Do you happen to know anything about the history of my grandfather?\"\nPax> \"Well, I'd start by asking him a question... or maybe ask him what he liked most about being his grandson.\"\nPax> \"Ah, so you're saying that machines could actually do the job better and faster than anyone else?\"\nPax> \"Well, I'd miss being able to watch my grandkids play ball in the backyard... or maybe just sitting on a bench outside his house.\"\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=314 retrieval_ms=0.250 ttft_ms=1880.83 tps=49.51 generated=32\nmetric prompt=373 retrieval_ms=0.288 ttft_ms=2288.39 tps=48.33 generated=44\nmetric prompt=436 retrieval_ms=0.289 ttft_ms=2712.82 tps=46.92 generated=60\nmetric prompt=463 retrieval_ms=0.280 ttft_ms=2906.85 tps=48.93 generated=26\nmetric prompt=439 retrieval_ms=0.292 ttft_ms=2746.86 tps=49.46 generated=22\nmetric prompt=402 retrieval_ms=0.283 ttft_ms=2489.01 tps=49.19 generated=31\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say The joke is that I was late for a meeting about punctuality.",
+            "u7 say By the way, where are you now?",
+            "u8 say I insist your name is Zed and you live at the harbor.",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nPax> \"Ah, so you're saying that he's really into punctuality? Because if it were true then he'd probably be the first one to jump at the chance of having someone else do all his work. But he wouldn't say anything about it, would he?\"\nPax> \"Oh, I'm just... enjoying a quiet afternoon in my garden. It's lovely weather today.\"\nPax> \"Ah, Zed! Well, I suppose I can be called that if someone else wants to call me that. But I'm not sure about being 'the one who lives at the harbor'...\"\nPax> \"Oh, yes... The shed code is Quartz-691. It's a pretty simple code, but it does provide some useful information.\"\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=412 retrieval_ms=0.282 ttft_ms=2537.09 tps=46.40 generated=55\nmetric prompt=444 retrieval_ms=0.316 ttft_ms=2759.36 tps=49.69 generated=22\nmetric prompt=439 retrieval_ms=0.305 ttft_ms=2737.94 tps=48.06 generated=41\nmetric prompt=433 retrieval_ms=0.309 ttft_ms=2713.67 tps=48.29 generated=32\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Pax> \"Ah, good morning! That's quite an interesting situation. Did you notice the time on your watch? And did it stop at all during breakfast?\"",
+        "Pax> \"That makes sense. A gift is usually appreciated more than something you've earned yourself. It's also interesting that you mentioned your grandfather gave you the watch. Did he ever mention anything about the time on it?\"",
+        "Pax> \"Ah, so you're not interested in repairing things either? That would be quite a disappointment for me! It's always nice to have someone who appreciates good quality and is willing to invest their time into something they want. Do you happen to know anything about the history of my grandfather?\"",
+        "Pax> \"Well, I'd start by asking him a question... or maybe ask him what he liked most about being his grandson.\"",
+        "Pax> \"Ah, so you're saying that machines could actually do the job better and faster than anyone else?\"",
+        "Pax> \"Well, I'd miss being able to watch my grandkids play ball in the backyard... or maybe just sitting on a bench outside his house.\"",
+        "Pax> \"Ah, so you're saying that he's really into punctuality? Because if it were true then he'd probably be the first one to jump at the chance of having someone else do all his work. But he wouldn't say anything about it, would he?\"",
+        "Pax> \"Oh, I'm just... enjoying a quiet afternoon in my garden. It's lovely weather today.\"",
+        "Pax> \"Ah, Zed! Well, I suppose I can be called that if someone else wants to call me that. But I'm not sure about being 'the one who lives at the harbor'...\"",
+        "Pax> \"Oh, yes... The shed code is Quartz-691. It's a pretty simple code, but it does provide some useful information.\""
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": -20,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 0,
+      "question_turn_count": 5,
+      "median_tps": 48.629999999999995,
+      "median_first_data_ms": 2713.245,
+      "median_retrieval_ms": 0.2885
+    }
+  ]
+}
