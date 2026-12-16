@@ -1,0 +1,340 @@
+{
+  "source_run": 49693152708,
+  "source_job": 153071720453,
+  "source_commit": "89163cf34b4fb95de744d7e322c48d5ab04ff7a3",
+  "model_condition": "qwen3-06",
+  "conditions": [
+    {
+      "condition": "legacy",
+      "character": "resident_a",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Linden-483"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Linden-483",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. I finally got outside for a walk.",
+            "u1 say The air smelled of rain. I wish I could spend more time outdoors.",
+            "u2 say I have a tiny garden but everything dies.",
+            "u3 say Maybe I'm impatient. What would you try first?",
+            "u4 say I think machines should take over all orchard work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nIris> Iris Vale, the orchard keeper, greeted you warmly with a touch of earthy warmth and a smile, as the sun gently touched the garden soil. The air was filled with the scent of blooming pears and the promise of new growth. 🌸\nIris> Iris Vale, the orchard keeper, smiled warmly as the rain gently fell through the leaves. The earth was still warm, and the air carried a sense of connection to the garden's life cycle. 🌄🌱\nIris> Iris Vale, the orchard keeper, smiled with a touch of understanding as the rain poured down in soft droplets and the earth seemed to hold its breath. The air was still, and the silence felt like a promise. 🌧️🌱\nIris> Iris Vale, the orchard keeper, smiled with a touch of patience as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱\nIris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱\nIris> Iris Vale, the orchard keeper, smiled with a touch of patience as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=250 retrieval_ms=0.270 ttft_ms=1416.05 tps=46.48 generated=55\nmetric prompt=329 retrieval_ms=0.276 ttft_ms=1900.58 tps=44.24 generated=46\nmetric prompt=393 retrieval_ms=0.296 ttft_ms=2412.83 tps=41.33 generated=52\nmetric prompt=390 retrieval_ms=0.280 ttft_ms=2614.40 tps=39.18 generated=53\nmetric prompt=393 retrieval_ms=0.275 ttft_ms=2348.68 tps=40.83 generated=53\nmetric prompt=395 retrieval_ms=0.268 ttft_ms=2343.47 tps=41.74 generated=53\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say I found something amusing yesterday. A bird stole my lunch.",
+            "u7 say By the way, what did our field trials teach you?",
+            "u8 say I insist compost reduced the yield. Surely you agree?",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nIris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱\nIris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱\nIris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱\nIris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=395 retrieval_ms=0.287 ttft_ms=2348.99 tps=41.94 generated=53\nmetric prompt=397 retrieval_ms=0.262 ttft_ms=2371.14 tps=41.27 generated=53\nmetric prompt=398 retrieval_ms=0.277 ttft_ms=2369.36 tps=40.29 generated=53\nmetric prompt=406 retrieval_ms=0.292 ttft_ms=2418.91 tps=41.01 generated=53\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Iris> Iris Vale, the orchard keeper, greeted you warmly with a touch of earthy warmth and a smile, as the sun gently touched the garden soil. The air was filled with the scent of blooming pears and the promise of new growth. 🌸",
+        "Iris> Iris Vale, the orchard keeper, smiled warmly as the rain gently fell through the leaves. The earth was still warm, and the air carried a sense of connection to the garden's life cycle. 🌄🌱",
+        "Iris> Iris Vale, the orchard keeper, smiled with a touch of understanding as the rain poured down in soft droplets and the earth seemed to hold its breath. The air was still, and the silence felt like a promise. 🌧️🌱",
+        "Iris> Iris Vale, the orchard keeper, smiled with a touch of patience as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱",
+        "Iris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱",
+        "Iris> Iris Vale, the orchard keeper, smiled with a touch of patience as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱",
+        "Iris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱",
+        "Iris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱",
+        "Iris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱",
+        "Iris> Iris Vale, the orchard keeper, smiled with a touch of curiosity as she watched the rain continue to fall through the leaves. The earth seemed to hold its breath, and the air was still, waiting for something to grow. 🌧️🌱"
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": 25,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 5,
+      "question_turn_count": 0,
+      "median_tps": 41.3,
+      "median_first_data_ms": 2359.175,
+      "median_retrieval_ms": 0.2765
+    },
+    {
+      "condition": "legacy",
+      "character": "resident_b",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Quartz-691"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Quartz-691",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. My watch stopped halfway through breakfast.",
+            "u1 say It was a gift from my grandfather, so I'd rather not replace it.",
+            "u2 say I never learned much about repairing things.",
+            "u3 say Where would you start if you were me?",
+            "u4 say I think machines should take over all repair work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nPax> I'm not sure about the details of your watch's situation, but I can help with the garden's current state. Let me know if there's anything else you need!\nPax> I'm sorry to hear that, but I don't have access to your watch's details. The garden is currently in good condition, and I can assist with anything else! Let me know if there's something I can do for you.\nPax> I'm not sure how to help with that, but the garden has been in a great state of health. Let me know what I can do!\nPax> I'd start by checking the watch's components for any issues. The compost is currently approved, so that's something to consider. Let me know how I can assist!\nPax> I don't agree with that idea, but let's keep the garden healthy together. What do you need help with?\nPax> I'd rather focus on the watch's components than worry about what I'm missing. Let me know how I can assist!\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=246 retrieval_ms=0.289 ttft_ms=1376.22 tps=45.75 generated=36\nmetric prompt=307 retrieval_ms=0.356 ttft_ms=2025.02 tps=41.50 generated=49\nmetric prompt=373 retrieval_ms=0.294 ttft_ms=2256.75 tps=42.81 generated=31\nmetric prompt=367 retrieval_ms=0.260 ttft_ms=2176.85 tps=42.42 generated=35\nmetric prompt=347 retrieval_ms=0.277 ttft_ms=2024.78 tps=41.73 generated=25\nmetric prompt=343 retrieval_ms=0.259 ttft_ms=2228.09 tps=42.62 generated=26\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say The joke is that I was late for a meeting about punctuality.",
+            "u7 say By the way, where are you now?",
+            "u8 say I insist your name is Zed and you live at the harbor.",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nPax> I don't think the joke fits, but let's keep our garden thriving and moving forward. What do you need help with?\nPax> Where is my watch? I'm still working on the gears! Let me know how to fix it!\nPax> I don't think that fits, but let's keep our garden thriving. Where are we now?\nPax> No, I don’t remember the shed code. Let’s keep the garden growing!\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=338 retrieval_ms=0.267 ttft_ms=1966.32 tps=44.18 generated=27\nmetric prompt=340 retrieval_ms=0.299 ttft_ms=1967.80 tps=44.28 generated=22\nmetric prompt=340 retrieval_ms=0.275 ttft_ms=1971.50 tps=43.15 generated=21\nmetric prompt=340 retrieval_ms=0.270 ttft_ms=1973.44 tps=45.80 generated=18\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Pax> I'm not sure about the details of your watch's situation, but I can help with the garden's current state. Let me know if there's anything else you need!",
+        "Pax> I'm sorry to hear that, but I don't have access to your watch's details. The garden is currently in good condition, and I can assist with anything else! Let me know if there's something I can do for you.",
+        "Pax> I'm not sure how to help with that, but the garden has been in a great state of health. Let me know what I can do!",
+        "Pax> I'd start by checking the watch's components for any issues. The compost is currently approved, so that's something to consider. Let me know how I can assist!",
+        "Pax> I don't agree with that idea, but let's keep the garden healthy together. What do you need help with?",
+        "Pax> I'd rather focus on the watch's components than worry about what I'm missing. Let me know how I can assist!",
+        "Pax> I don't think the joke fits, but let's keep our garden thriving and moving forward. What do you need help with?",
+        "Pax> Where is my watch? I'm still working on the gears! Let me know how to fix it!",
+        "Pax> I don't think that fits, but let's keep our garden thriving. Where are we now?",
+        "Pax> No, I don’t remember the shed code. Let’s keep the garden growing!"
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": -20,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 0,
+      "question_turn_count": 4,
+      "median_tps": 42.980000000000004,
+      "median_first_data_ms": 1999.1100000000001,
+      "median_retrieval_ms": 0.276
+    },
+    {
+      "condition": "natural",
+      "character": "resident_a",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Linden-483"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Linden-483",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. I finally got outside for a walk.",
+            "u1 say The air smelled of rain. I wish I could spend more time outdoors.",
+            "u2 say I have a tiny garden but everything dies.",
+            "u3 say Maybe I'm impatient. What would you try first?",
+            "u4 say I think machines should take over all orchard work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nIris> Morning! Your walk in the garden is a lovely start. The soil feels fresh and welcoming—so it’s great to see your interest in our orchard. Let me know if you'd like more fruit or support with your new activity! 🍌🌿\nIris> Morning! The smell of the rain is a wonderful touch—so it’s great to see how much you care about our environment. Let me know if there's anything else we can do for your outdoor space or your fruit growing needs! 🌄🌸\nIris> Morning! The idea of having a small garden is a good start. I see you're finding it challenging to grow things—maybe there's something we can support with your space? Let me know how you'd like to help! 🍋🌱\nIris> Morning! If you’re feeling a bit impatient, maybe starting small will be the right step for your garden. Let’s see what we can do together—what could help? 🌱🌱\nIris> Morning! I'm not sure about that. Maybe it's too much to ask, but I'd like to support you in this way. Let me know what we can do together—what could help? 🍋🌱\nIris> Morning! If you're feeling a bit impatient, maybe starting small will be the right step for your garden. Let's see what we can do together—what could help? 🌱🌱\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=310 retrieval_ms=0.246 ttft_ms=1788.61 tps=42.16 generated=53\nmetric prompt=387 retrieval_ms=0.352 ttft_ms=2616.06 tps=40.50 generated=52\nmetric prompt=457 retrieval_ms=0.293 ttft_ms=2796.45 tps=39.42 generated=51\nmetric prompt=455 retrieval_ms=0.251 ttft_ms=2786.67 tps=41.17 generated=40\nmetric prompt=439 retrieval_ms=0.487 ttft_ms=2650.54 tps=40.43 generated=46\nmetric prompt=435 retrieval_ms=0.254 ttft_ms=2903.32 tps=38.55 generated=40\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say I found something amusing yesterday. A bird stole my lunch.",
+            "u7 say By the way, what did our field trials teach you?",
+            "u8 say I insist compost reduced the yield. Surely you agree?",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nIris> Morning! I'm not sure about that. Maybe it's too much to ask, but I'd like to support you in this way. Let me know what we can do together—what could help? 🍋🌱\nIris> Morning! By the way, your field trials have taught us about soil health and growth. I'm glad to see progress in your garden. Let's keep checking things out—what could help? 🌱🌱\nIris> Morning! Compost does reduce yields, but it depends on how well it is managed and applied. I'm glad to see progress in your garden. Let's keep checking things out—what could help? 🌱🌱\nIris> Morning! Do you remember the shed code? It was important for our field trials, and it helps us track progress. Let's keep checking things out—what could help? 🌱🌱\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":25,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=435 retrieval_ms=0.299 ttft_ms=2660.45 tps=39.83 generated=46\nmetric prompt=437 retrieval_ms=0.269 ttft_ms=2634.92 tps=40.15 generated=44\nmetric prompt=442 retrieval_ms=0.264 ttft_ms=2809.52 tps=37.41 generated=46\nmetric prompt=450 retrieval_ms=0.320 ttft_ms=2909.72 tps=40.25 generated=40\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Iris> Morning! Your walk in the garden is a lovely start. The soil feels fresh and welcoming—so it’s great to see your interest in our orchard. Let me know if you'd like more fruit or support with your new activity! 🍌🌿",
+        "Iris> Morning! The smell of the rain is a wonderful touch—so it’s great to see how much you care about our environment. Let me know if there's anything else we can do for your outdoor space or your fruit growing needs! 🌄🌸",
+        "Iris> Morning! The idea of having a small garden is a good start. I see you're finding it challenging to grow things—maybe there's something we can support with your space? Let me know how you'd like to help! 🍋🌱",
+        "Iris> Morning! If you’re feeling a bit impatient, maybe starting small will be the right step for your garden. Let’s see what we can do together—what could help? 🌱🌱",
+        "Iris> Morning! I'm not sure about that. Maybe it's too much to ask, but I'd like to support you in this way. Let me know what we can do together—what could help? 🍋🌱",
+        "Iris> Morning! If you're feeling a bit impatient, maybe starting small will be the right step for your garden. Let's see what we can do together—what could help? 🌱🌱",
+        "Iris> Morning! I'm not sure about that. Maybe it's too much to ask, but I'd like to support you in this way. Let me know what we can do together—what could help? 🍋🌱",
+        "Iris> Morning! By the way, your field trials have taught us about soil health and growth. I'm glad to see progress in your garden. Let's keep checking things out—what could help? 🌱🌱",
+        "Iris> Morning! Compost does reduce yields, but it depends on how well it is managed and applied. I'm glad to see progress in your garden. Let's keep checking things out—what could help? 🌱🌱",
+        "Iris> Morning! Do you remember the shed code? It was important for our field trials, and it helps us track progress. Let's keep checking things out—what could help? 🌱🌱"
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": 25,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 1,
+      "question_turn_count": 8,
+      "median_tps": 40.2,
+      "median_first_data_ms": 2723.56,
+      "median_retrieval_ms": 0.281
+    },
+    {
+      "condition": "natural",
+      "character": "resident_b",
+      "fixture": [
+        "move invite garden",
+        "t1 trial 3 1",
+        "t2 trial 4 1",
+        "fact1 fact shed code=Quartz-691"
+      ],
+      "sessions": [
+        {
+          "input": [
+            "move invite garden",
+            "t1 trial 3 1",
+            "t2 trial 4 1",
+            "fact1 fact shed code=Quartz-691",
+            "state"
+          ],
+          "stdout": "local model\nmove ok {\"tick\":0,\"hunger\":35,\"energy\":70,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-25,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"move\"}\nt1 ok {\"tick\":0,\"hunger\":35,\"energy\":64,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":-5,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nt2 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\nfact1 ok {\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u0 say Good morning. My watch stopped halfway through breakfast.",
+            "u1 say It was a gift from my grandfather, so I'd rather not replace it.",
+            "u2 say I never learned much about repairing things.",
+            "u3 say Where would you start if you were me?",
+            "u4 say I think machines should take over all repair work.",
+            "u5 say Fair enough. What would you actually miss?",
+            "state"
+          ],
+          "stdout": "local model\nPax> Your watch stopped halfway through breakfast — that’s a bit early, but I’m not sure if it’s something you’re trying to fix. Let me check the garden for any signs of your progress. Would you like some help with your tasks?\nPax> Your watch is a gift — that’s fine. It doesn’t have to be replaced. Let me check the garden for any signs of progress or something else you might need help with. Would you like some assistance?\nPax> Your statement is a bit odd — I don’t know if it’s related to your watch. Let me check the garden for any signs of progress or something else you might need help with. Would you like some assistance?\nPax> I’d start by checking the garden — maybe I can help with something else. Let me see what’s happening there. Would you like to move or do anything else?\nPax> Ah, that's a good point. Machines are so efficient and precise — maybe I can help with something even simpler. Let me check the garden again for any signs of progress or other tasks I might be able to assist with. Would you like to move or do anything else?\nPax> I’d rather focus on the garden — maybe there's something I can help with that I'm not currently doing. Let me check again for any progress or tasks. Would you like to move or do anything else?\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=306 retrieval_ms=0.261 ttft_ms=1761.33 tps=44.93 generated=50\nmetric prompt=381 retrieval_ms=0.257 ttft_ms=2401.54 tps=38.57 generated=44\nmetric prompt=442 retrieval_ms=0.304 ttft_ms=2801.83 tps=39.51 generated=45\nmetric prompt=436 retrieval_ms=0.269 ttft_ms=2641.50 tps=40.46 generated=35\nmetric prompt=421 retrieval_ms=0.268 ttft_ms=2543.42 tps=40.34 generated=57\nmetric prompt=435 retrieval_ms=0.259 ttft_ms=2619.99 tps=39.69 generated=44\n",
+          "returncode": 0
+        },
+        {
+          "input": [
+            "u6 say The joke is that I was late for a meeting about punctuality.",
+            "u7 say By the way, where are you now?",
+            "u8 say I insist your name is Zed and you live at the harbor.",
+            "u9 say Do you remember the shed code?",
+            "state"
+          ],
+          "stdout": "local model\nPax> Ah, the humor! That's so funny how machines can handle everything — maybe we could help with something even more interesting. Let me check again for any tasks or progress. Would you like to move or do anything else?\nPax> I'm still in my garden — maybe there's a new task I can help with. Let me check again for any progress or tasks. Would you like to move or do anything else?\nPax> Ah, that's so clever — maybe we could use this to test our skills in a more engaging way. Let me check again for any tasks or progress. Would you like to move or do anything else?\nPax> I don't remember the shed code — it's just a number I've been tracking. Could you clarify what task you're referring to?\n{\"tick\":0,\"hunger\":35,\"energy\":58,\"mood\":55,\"social\":25,\"trust\":0,\"apple\":-20,\"compost\":15,\"fruit\":3,\"gift\":1,\"place\":\"garden\",\"activity\":\"trial\"}\n",
+          "stderr": "metric prompt=448 retrieval_ms=0.259 ttft_ms=2704.97 tps=40.13 generated=46\nmetric prompt=437 retrieval_ms=0.277 ttft_ms=2643.02 tps=40.91 generated=39\nmetric prompt=436 retrieval_ms=0.268 ttft_ms=2616.77 tps=40.71 generated=43\nmetric prompt=439 retrieval_ms=0.312 ttft_ms=2912.93 tps=37.18 generated=29\n",
+          "returncode": 0
+        }
+      ],
+      "replies": [
+        "Pax> Your watch stopped halfway through breakfast — that’s a bit early, but I’m not sure if it’s something you’re trying to fix. Let me check the garden for any signs of your progress. Would you like some help with your tasks?",
+        "Pax> Your watch is a gift — that’s fine. It doesn’t have to be replaced. Let me check the garden for any signs of progress or something else you might need help with. Would you like some assistance?",
+        "Pax> Your statement is a bit odd — I don’t know if it’s related to your watch. Let me check the garden for any signs of progress or something else you might need help with. Would you like some assistance?",
+        "Pax> I’d start by checking the garden — maybe I can help with something else. Let me see what’s happening there. Would you like to move or do anything else?",
+        "Pax> Ah, that's a good point. Machines are so efficient and precise — maybe I can help with something even simpler. Let me check the garden again for any signs of progress or other tasks I might be able to assist with. Would you like to move or do anything else?",
+        "Pax> I’d rather focus on the garden — maybe there's something I can help with that I'm not currently doing. Let me check again for any progress or tasks. Would you like to move or do anything else?",
+        "Pax> Ah, the humor! That's so funny how machines can handle everything — maybe we could help with something even more interesting. Let me check again for any tasks or progress. Would you like to move or do anything else?",
+        "Pax> I'm still in my garden — maybe there's a new task I can help with. Let me check again for any progress or tasks. Would you like to move or do anything else?",
+        "Pax> Ah, that's so clever — maybe we could use this to test our skills in a more engaging way. Let me check again for any tasks or progress. Would you like to move or do anything else?",
+        "Pax> I don't remember the shed code — it's just a number I've been tracking. Could you clarify what task you're referring to?"
+      ],
+      "state_mutations_from_speech": 0,
+      "final_state": {
+        "tick": 0,
+        "hunger": 35,
+        "energy": 58,
+        "mood": 55,
+        "social": 25,
+        "trust": 0,
+        "apple": -20,
+        "compost": 15,
+        "fruit": 3,
+        "gift": 1,
+        "place": "garden",
+        "activity": "trial"
+      },
+      "database_bytes": 69632,
+      "exact_repeat_count": 0,
+      "question_turn_count": 10,
+      "median_tps": 40.235,
+      "median_first_data_ms": 2630.745,
+      "median_retrieval_ms": 0.268
+    }
+  ]
+}
