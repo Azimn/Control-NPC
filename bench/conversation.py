@@ -23,6 +23,7 @@ p.add_argument("model")
 p.add_argument("--label", required=True)
 p.add_argument("--template", choices=["chatml", "qwen3"], required=True)
 p.add_argument("--output", required=True)
+p.add_argument("--profiles", nargs="+", choices=["legacy", "natural", "compact"], default=["legacy", "natural"])
 p.add_argument("--threads", type=int, default=4)
 p.add_argument("--port", type=int, default=8080)
 args = p.parse_args()
@@ -91,7 +92,7 @@ with (dest / "server.log").open("w") as log, tempfile.TemporaryDirectory() as tm
                 time.sleep(.5)
         else:
             raise RuntimeError("server startup timeout")
-        for mode in ("legacy", "natural"):
+        for mode in args.profiles:
             for who, turns in scenarios.items():
                 db = Path(tmp) / (mode+"-"+who+".sqlite")
                 label = mode+"-"+who
