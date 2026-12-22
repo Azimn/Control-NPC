@@ -1,3 +1,7 @@
+# Flower girl research branch
+
+See [flower-girl/README.md](flower-girl/README.md) for the original NPC specification, recoverable classical prototype, reported qualified A1 evidence, comparative laboratory and Pretorius 2015 transfer brief. The frozen 10/10 clean-room source is not yet recovered. The inherited Iris/Pax implementation below is separate and unchanged.
+
 # Control-NPC 0.2 (experimental branch)
 
 A small C99 game simulation with SQLite saves and a separate CPU llama.cpp server. Iris tends an orchard. Pax repairs clocks. One server speaks for both. Each has an independent timeline, pantry, visitor relationship, knowledge and conversation history. This is an experimental control. Read [the evidence](RESULTS.md) before drawing conclusions about character fidelity.
