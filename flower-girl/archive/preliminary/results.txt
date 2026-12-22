@@ -1,0 +1,8 @@
+intact {"Choice": 12, "Continuity": 12, "Agency": 12, "Relationships": 12, "Society": 12, "Recurrence": 12, "Affordance": 8, "Independence": 8, "Recall": 12, "Causality": 12}
+needs {"Choice": 0, "Continuity": 12, "Agency": 12, "Relationships": 12, "Society": 12, "Recurrence": 12, "Affordance": 12, "Independence": 12, "Recall": 12, "Causality": 12}
+speech {"Choice": 12, "Continuity": 0, "Agency": 12, "Relationships": 12, "Society": 12, "Recurrence": 0, "Affordance": 8, "Independence": 0, "Recall": 0, "Causality": 12}
+clocks {"Choice": 12, "Continuity": 12, "Agency": 12, "Relationships": 0, "Society": 12, "Recurrence": 12, "Affordance": 8, "Independence": 8, "Recall": 12, "Causality": 12}
+witness {"Choice": 12, "Continuity": 12, "Agency": 12, "Relationships": 12, "Society": 0, "Recurrence": 12, "Affordance": 8, "Independence": 8, "Recall": 12, "Causality": 12}
+mood {"Choice": 12, "Continuity": 12, "Agency": 12, "Relationships": 12, "Society": 12, "Recurrence": 12, "Affordance": 8, "Independence": 8, "Recall": 12, "Causality": 0}
+schedule {"Choice": 12, "Continuity": 12, "Agency": 12, "Relationships": 12, "Society": 12, "Recurrence": 0, "Affordance": 8, "Independence": 8, "Recall": 12, "Causality": 12}
+simulated hours 8760 seconds 1.635720216999971 traced peak bytes 6179 process peak RSS KiB 96400 checkpoint bytes 339
