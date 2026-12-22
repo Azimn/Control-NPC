@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,650&display=swap" rel="stylesheet">
+  <title>Minimal NPC Recipe</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper:#f3f0e8;
+      --paper-2:#e8e4da;
+      --ink:#171a18;
+      --muted:#5c625d;
+      --line:#b9b7ad;
+      --panel:#fbfaf5;
+      --accent:#a83c25;
+      --accent-soft:#efd8cf;
+      --moss:#2f674d;
+      --moss-soft:#d8e4da;
+      --gold:#9a6814;
+      --shadow:0 16px 36px rgba(31,28,21,.10);
+      --serif:"Newsreader", Georgia, serif;
+      --sans:"IBM Plex Sans", sans-serif;
+      --mono:"IBM Plex Mono", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper:#151714;
+        --paper-2:#20221e;
+        --ink:#eef0e9;
+        --muted:#b6baaf;
+        --line:#44483f;
+        --panel:#1b1e1a;
+        --accent:#e47b5e;
+        --accent-soft:#43281f;
+        --moss:#86b89a;
+        --moss-soft:#1e3528;
+        --gold:#e0b45f;
+        --shadow:0 18px 42px rgba(0,0,0,.28);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 var(--sans);text-rendering:optimizeLegibility}
+    a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+    button,input{font:inherit}
+    .shell{max-width:1240px;margin:auto;padding:clamp(18px,3vw,42px)}
+    .mast{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.55fr);gap:clamp(28px,5vw,72px);padding:clamp(34px,7vw,88px) 0 48px;border-bottom:1px solid var(--line)}
+    .eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+    h1,h2,h3{font-family:var(--serif);font-weight:650;line-height:1.04;margin:0}
+    h1{font-size:clamp(44px,7.2vw,91px);max-width:850px;letter-spacing:-.045em}
+    .dek{font-size:clamp(18px,2vw,24px);line-height:1.42;max-width:760px;color:var(--muted);margin:25px 0 0}
+    .mast-note{align-self:end;border-top:4px solid var(--ink);padding-top:16px}
+    .mast-note strong{display:block;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+    .mast-note p{margin:0;font-size:15px;color:var(--muted)}
+    .decision{margin:28px 0 0;padding:18px 20px;background:var(--moss-soft);border-left:5px solid var(--moss);max-width:760px;font-weight:500}
+    .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 calc(clamp(18px,3vw,42px) * -1);padding:0 clamp(18px,3vw,42px);overflow:hidden}
+    .nav-inner{max-width:1156px;margin:auto;display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}
+    .nav a{flex:0 0 auto;font:500 12px var(--mono);text-decoration:none;padding:8px 11px;border:1px solid transparent;color:var(--muted)}
+    .nav a:hover,.nav a:focus-visible{color:var(--ink);border-color:var(--line);outline:none}
+    section{padding:clamp(58px,8vw,104px) 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+    .section-head{display:grid;grid-template-columns:240px 1fr;gap:clamp(24px,5vw,68px);margin-bottom:34px}
+    .section-head h2{font-size:clamp(35px,5vw,62px);letter-spacing:-.035em}
+    .section-head p{font-size:18px;color:var(--muted);max-width:690px;margin:4px 0 0}
+    .section-no{font:500 12px var(--mono);color:var(--accent);padding-top:9px}
+    .recipe-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .variable{min-height:230px;padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);position:relative}
+    .variable .n{font:500 11px var(--mono);color:var(--accent);margin-bottom:18px}
+    .variable h3{font:650 27px/1.08 var(--serif);margin-bottom:8px}
+    .scale{display:inline-block;font:500 11px var(--mono);color:var(--moss);background:var(--moss-soft);padding:4px 7px;margin-bottom:12px}
+    .variable p{font-size:14px;color:var(--muted);margin:0}
+    .variable button{margin-top:14px;padding:5px 0;border:0;border-bottom:1px solid var(--accent);background:transparent;color:var(--accent);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+    .variable button:after{content:"Details +"}
+    .variable.open button:after{content:"Details −"}
+    .variable button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    .variable .more{max-height:0;overflow:hidden;transition:max-height .25s ease;color:var(--ink);font-size:13px;padding-top:0}
+    .variable.open .more{max-height:130px;padding-top:13px}
+    .variable.open{background:var(--accent-soft)}
+    .structures{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+    .chip{padding:18px;background:var(--paper-2);border-top:3px solid var(--ink)}
+    .chip b{font:600 12px var(--mono);display:block;margin-bottom:8px}
+    .chip span{font-size:14px;color:var(--muted)}
+    .mechanisms{counter-reset:mech;display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+    .mechanism{counter-increment:mech;padding:28px 28px 30px 64px;border-bottom:1px solid var(--line);position:relative}
+    .mechanism:nth-child(odd){border-right:1px solid var(--line)}
+    .mechanism:before{content:counter(mech,decimal-leading-zero);position:absolute;left:0;top:31px;font:600 12px var(--mono);color:var(--accent)}
+    .mechanism h3{font-size:27px;margin-bottom:9px}
+    .mechanism p{margin:0;color:var(--muted);max-width:500px}
+    code{font-family:var(--mono);font-size:.88em;background:var(--paper-2);padding:2px 5px}
+    .formula{margin-top:26px;background:var(--ink);color:var(--paper);padding:28px;display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center}
+    .formula strong{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+    .formula code{background:none;color:inherit;font-size:clamp(16px,2.2vw,24px);padding:0;white-space:normal}
+    .lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:26px}
+    .lab-panel{background:var(--panel);padding:clamp(22px,4vw,40px);border:1px solid var(--line);box-shadow:var(--shadow)}
+    .lab-panel h3{font-size:32px;margin-bottom:8px}
+    .lab-panel>p{margin:0 0 28px;color:var(--muted)}
+    .slider-row{margin:24px 0}
+    .slider-meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:9px}
+    .slider-meta label{font-weight:600}
+    .slider-meta output{font:600 13px var(--mono);color:var(--accent)}
+    input[type=range]{width:100%;accent-color:var(--accent)}
+    .band{height:8px;display:grid;grid-template-columns:25fr 25fr 50fr;margin-top:8px}
+    .band span:nth-child(1){background:#9b4737}.band span:nth-child(2){background:#c29254}.band span:nth-child(3){background:var(--moss)}
+    .readout{background:var(--paper-2);padding:22px;margin-top:28px}
+    .readout .label{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+    .readout strong{font:650 30px var(--serif);display:block;margin:4px 0 8px}
+    .readout p{margin:0;color:var(--muted)}
+    .lab-aside{padding:28px;border-top:5px solid var(--accent);background:var(--accent-soft)}
+    .lab-aside h3{font-size:31px;margin-bottom:16px}
+    .lab-aside ul{padding-left:18px;margin:0}
+    .lab-aside li{margin:13px 0}
+    .note{font-size:13px;color:var(--muted);margin-top:18px}
+    .evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .case{padding:28px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+    .case .case-name{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+    .case h3{font-size:34px;margin:11px 0 14px}
+    .case p{color:var(--muted);margin:0 0 14px}
+    .case .number{font:650 clamp(48px,7vw,82px)/.9 var(--serif);letter-spacing:-.05em;color:var(--ink);margin:22px 0 7px}
+    .case .caption{font:500 12px/1.4 var(--mono);color:var(--muted)}
+    .source-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+    .source-links a{font:500 11px var(--mono);text-decoration:none;padding:6px 8px;background:var(--paper-2);border:1px solid var(--line)}
+    .source-links a:hover,.source-links a:focus-visible{border-color:var(--accent);outline:none;color:var(--accent)}
+
+
+    .rule-manifesto{background:var(--ink);color:var(--paper);padding:clamp(28px,5vw,58px);margin-bottom:20px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(280px,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
+    .rule-manifesto .rule-kicker{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+    .rule-manifesto blockquote{font:650 clamp(30px,4.5vw,53px)/1.06 var(--serif);letter-spacing:-.025em;margin:0}
+    .rule-manifesto p{margin:0;color:color-mix(in srgb,var(--paper) 78%,transparent);font-size:17px}
+    .rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .arch-rule{padding:clamp(22px,3vw,32px);border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+    .arch-rule .rule-no{font:600 11px var(--mono);color:var(--accent);letter-spacing:.06em}
+    .arch-rule h3{font-size:29px;margin:10px 0}
+    .arch-rule p{color:var(--muted);margin:0}
+    .arch-rule .equation{margin-top:15px;padding:12px 14px;background:var(--paper-2);font:500 13px/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+    .stage-ladder{margin-top:20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:4px solid var(--moss)}
+    .stage-ladder div{padding:18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--moss-soft)}
+    .stage-ladder div:first-child{border-left:1px solid var(--line)}
+    .stage-ladder b{display:block;font:600 11px var(--mono);color:var(--moss);margin-bottom:8px;text-transform:uppercase}
+    .stage-ladder span{font-size:13px;color:var(--ink)}
+    .retro-lead{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:18px}
+    .retro-thesis{background:var(--ink);color:var(--paper);padding:clamp(26px,4vw,42px)}
+    .retro-thesis h3{font-size:clamp(31px,4vw,46px);margin-bottom:14px}
+    .retro-thesis p{margin:0;color:color-mix(in srgb,var(--paper) 78%,transparent)}
+    .retro-rule{background:var(--panel);padding:clamp(24px,4vw,38px)}
+    .retro-rule b{font:600 11px var(--mono);color:var(--accent);letter-spacing:.07em;text-transform:uppercase}
+    .retro-rule p{font:650 clamp(23px,3vw,34px)/1.18 var(--serif);margin:12px 0 0}
+    .retro-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .retro-card{padding:22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
+    .retro-card .era{font:600 11px var(--mono);color:var(--accent);letter-spacing:.07em;text-transform:uppercase}
+    .retro-card h3{font-size:27px;margin:10px 0 12px}
+    .retro-card p{font-size:14px;color:var(--muted);margin:0 0 13px}
+    .retro-card ul{margin:0;padding-left:17px}
+    .retro-card li{font-size:13px;margin:8px 0;color:var(--ink)}
+    .retro-card .source-links{margin-top:18px}
+    .build-order{margin-top:18px;padding:22px;background:var(--moss-soft);border-top:4px solid var(--moss)}
+    .build-order b{font:600 11px var(--mono);color:var(--moss);text-transform:uppercase;letter-spacing:.06em}
+    .build-order p{margin:8px 0 0;font-size:15px}
+    .faction-diagram{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:10px;margin:24px 0 6px}
+    .fnode{padding:14px;border:1px solid var(--line);text-align:center;font-weight:600;background:var(--paper)}
+    .arrow{text-align:center;font:600 11px var(--mono);color:var(--accent)}
+    .ai-frame{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .ai-principle{background:var(--ink);color:var(--paper);padding:clamp(26px,4vw,42px)}
+    .ai-principle h3{font-size:clamp(32px,4vw,48px);margin-bottom:16px}
+    .ai-principle p{color:color-mix(in srgb,var(--paper) 76%,transparent);margin:0}
+    .ai-list{background:var(--panel);display:grid;grid-template-columns:repeat(2,1fr)}
+    .ai-list article{padding:24px;border-bottom:1px solid var(--line)}
+    .ai-list article:nth-child(odd){border-right:1px solid var(--line)}
+    .ai-list h3{font-size:23px;margin:8px 0}
+    .ai-list p{font-size:14px;color:var(--muted);margin:0}
+    .ai-list b{font:600 11px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+    .test-strip{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .test-strip div{background:var(--paper-2);padding:18px}
+    .test-strip b{display:block;font:600 11px var(--mono);color:var(--moss);margin-bottom:7px;text-transform:uppercase}
+    .test-strip span{font-size:14px;color:var(--muted)}
+    .warning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .warning{padding:25px;border-top:4px solid var(--accent);background:var(--paper-2)}
+    .warning h3{font-size:25px;margin-bottom:9px}
+    .warning p{margin:0;color:var(--muted)}
+    .acceptance{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .acceptance article{background:var(--panel);padding:24px}
+    .acceptance b{font:600 11px var(--mono);color:var(--moss);text-transform:uppercase;letter-spacing:.06em}
+    .acceptance h3{font-size:25px;margin:10px 0}
+    .acceptance p{font-size:14px;color:var(--muted);margin:0}
+    details{border-top:1px solid var(--line);padding:18px 0}
+    details:last-child{border-bottom:1px solid var(--line)}
+    summary{cursor:pointer;font:600 14px var(--mono);color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:20px}
+    summary::-webkit-details-marker{display:none}
+    summary:after{content:"+";color:var(--accent);font-size:20px}
+    details[open] summary:after{content:"−"}
+    details p{color:var(--muted);max-width:850px;margin:16px 0 0}
+    .source-list{columns:2;column-gap:40px;margin-top:28px}
+    .source-list li{break-inside:avoid;margin:0 0 12px;padding-left:4px;font-size:13px;color:var(--muted)}
+    .source-list a{overflow-wrap:anywhere}
+    .closing{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;padding-bottom:36px}
+    .closing blockquote{font:650 clamp(29px,4vw,50px)/1.08 var(--serif);letter-spacing:-.02em;margin:0;max-width:720px}
+    .closing p{margin:0;color:var(--muted)}
+    .print-note{font:500 11px var(--mono);color:var(--muted);margin-top:30px}
+    @media(max-width:850px){
+      .mast,.section-head,.lab,.closing,.retro-lead,.rule-manifesto{grid-template-columns:1fr}
+      .mast-note{max-width:520px}.section-head{gap:12px}.recipe-grid{grid-template-columns:repeat(2,1fr)}.retro-grid{grid-template-columns:repeat(2,1fr)}.stage-ladder{grid-template-columns:repeat(3,1fr)}
+      .structures{grid-template-columns:repeat(2,1fr)}.formula{grid-template-columns:1fr}.acceptance{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .shell{padding:16px}.nav{margin:0 -16px;padding:0 16px}.mast{padding-top:40px}.decision{padding:16px}
+      .recipe-grid,.mechanisms,.evidence-grid,.warning-grid,.ai-frame,.ai-list,.test-strip,.retro-grid,.rules-grid,.stage-ladder{grid-template-columns:1fr}.mechanism:nth-child(odd),.ai-list article:nth-child(odd){border-right:0}
+      .variable{min-height:0}.structures{grid-template-columns:1fr}.source-list{columns:1}.case{padding:22px}.formula{padding:22px}
+      .faction-diagram{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.variable .more{transition:none}}
+    @media print{.nav{display:none}.shell{max-width:none}.variable,.case,.lab-panel{box-shadow:none}section{break-inside:avoid}.source-list{columns:1}a{text-decoration:none}.variable button{display:none}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="mast">
+      <div>
+        <p class="eyebrow">NPC systems decision memo · updated 04 Oct 2026</p>
+        <h1>Eight numbers are enough. The rest is behavior.</h1>
+        <p class="dek">Dwarf Fortress, Neverwinter Nights, successful MUDs, and The Sims converge on one compact architecture: broad needs choose the action, a few traits weight it, relationships run on two clocks, and memory makes the result matter.</p>
+        <div class="decision"><strong>Recommendation:</strong> ship the 8-number core with 2 flags, 2 bounded structures, and sparse per-player relationships. Do not add a hidden variable unless it changes an observable choice.</div>
+      </div>
+      <aside class="mast-note">
+        <strong>The design target</strong>
+        <p>NPCs players return to, upset, forgive, and compare notes about — without requiring a large model or a fifty-trait character sheet.</p>
+      </aside>
+    </header>
+
+    <nav class="nav" aria-label="Page sections"><div class="nav-inner">
+      <a href="#recipe">The recipe</a><a href="#mechanisms">Six mechanisms</a><a href="#relationships">Relationship lab</a><a href="#evidence">Evidence</a><a href="#retro">Retro supplement</a><a href="#rules">Architectural rules</a><a href="#ai-first">AI-first</a><a href="#prototype">Prototype gate</a><a href="#warnings">Warnings</a><a href="#sources">Sources</a>
+    </div></nav>
+
+    <section id="recipe">
+      <div class="section-head"><div class="section-no">01 / HIDDEN STATE</div><div><h2>The small core</h2><p>Four stable weights color behavior. Three changing values create pressure. One fixed group identity connects the individual to the village. Tap a field for its job.</p></div></div>
+      <div class="recipe-grid">
+        <article class="variable"><div class="n">01 · TRAIT</div><h3>Sociable</h3><span class="scale">0–10</span><p>Weights seeking players and NPCs; gates chat frequency.</p><div class="more">Lineage: Sims Outgoing and Dwarf Fortress GREGARIOUSNESS.</div><button aria-label="More about Sociable"></button></article>
+        <article class="variable"><div class="n">02 · TRAIT</div><h3>Brave</h3><span class="scale">0–10</span><p>Weights fight, flee, and intervention thresholds.</p><div class="more">Lineage: Dwarf Fortress BRAVERY and Neverwinter Nights combat reactions.</div><button aria-label="More about Brave"></button></article>
+        <article class="variable"><div class="n">03 · TRAIT</div><h3>Diligent</h3><span class="scale">0–10</span><p>Biases work against idling; helps a role keep its routine.</p><div class="more">Lineage: Sims Active and its effect on autonomous behavior frequency.</div><button aria-label="More about Diligent"></button></article>
+        <article class="variable"><div class="n">04 · TRAIT</div><h3>Kind</h3><span class="scale">0–10</span><p>Weights help, harm, price generosity, and forgiveness.</p><div class="more">Lineage: Sims Nice and Dwarf Fortress ALTRUISM.</div><button aria-label="More about Kind"></button></article>
+        <article class="variable"><div class="n">05 · NEED</div><h3>Social need</h3><span class="scale">0–100 · drains</span><p>Low state creates a reason to seek company.</p><div class="more">The single social “bodily” need the synthesis keeps from The Sims and Dwarf Fortress.</div><button aria-label="More about Social need"></button></article>
+        <article class="variable"><div class="n">06 · NEED</div><h3>Energy</h3><span class="scale">0–100 · drains</span><p>Low state explains withdrawal, rest, sleep, and absence.</p><div class="more">A broad need that earns its place by changing availability and action choice.</div><button aria-label="More about Energy"></button></article>
+        <article class="variable"><div class="n">07 · STATE</div><h3>Mood</h3><span class="scale">−100…+100</span><p>A decaying sum of recent events; gates acceptance, refusal, and conflict.</p><div class="more">Lineage: Sims moodlets and aspiration; Dwarf Fortress thoughts and stress.</div><button aria-label="More about Mood"></button></article>
+        <article class="variable"><div class="n">08 · MEMBERSHIP</div><h3>Faction ID</h3><span class="scale">small fixed set</span><p>Creates group ally and enemy behavior without bespoke scripts.</p><div class="more">Lineage: Neverwinter Nights. Choose factions up front; move reputation, not membership.</div><button aria-label="More about Faction ID"></button></article>
+      </div>
+      <div class="structures" aria-label="Flags and structures">
+        <div class="chip"><b>FLAG · faction_global</b><span>Does harm to one member change standing with the whole faction?</span></div>
+        <div class="chip"><b>ENUM · role</b><span>Shopkeeper, guard, wanderer, and other small verb/dialogue sets.</span></div>
+        <div class="chip"><b>STRUCTURE · want</b><span>One current goal plus target: visible, short-term agency.</span></div>
+        <div class="chip"><b>STRUCTURE · memory</b><span>About 10 valenced events: what, who, when, and positive or negative.</span></div>
+      </div>
+    </section>
+
+    <section id="mechanisms">
+      <div class="section-head"><div class="section-no">02 / RUNTIME</div><div><h2>Six mechanisms do the living</h2><p>The numbers are fuel, not personality prose. Believability appears when they alter decisions, speech, and consequences.</p></div></div>
+      <div class="mechanisms">
+        <article class="mechanism"><h3>Need-driven autonomy</h3><p>Idle NPCs select the action with the strongest combination of deficit, signal, personality weight, and proximity. One chooser can animate every role.</p></article>
+        <article class="mechanism"><h3>Keyword speech</h3><p>Pattern → response + emote, then enrich the reply with a relevant memory or current want. Discworld and Diku-style triggers offer exceptional effect per line of code.</p></article>
+        <article class="mechanism"><h3>Two clocks for affinity</h3><p>Daily standing is volatile. Lifetime standing is slow. Yesterday's insult can coexist with an old friendship.</p></article>
+        <article class="mechanism"><h3>Witnessed consequences</h3><p>Witnesses update personal reactions. Group standing changes only through a separate, explicit faction operation.</p></article>
+        <article class="mechanism"><h3>Decaying mood</h3><p>Events add positive or negative pressure; time pulls mood toward neutral. The same number can gate prices, help, rejection, fight, or flight.</p></article>
+        <article class="mechanism"><h3>Recurrence + schedule</h3><p>The NPC keeps hours, moves, reappears, and recognizes prior meetings. Three remembered encounters beat a dense static biography.</p></article>
+      </div>
+      <div class="formula"><strong>Autonomy rule</strong><code>argmax(need deficit × signal strength × personality weight ÷ distance)</code></div>
+    </section>
+
+    <section id="relationships">
+      <div class="section-head"><div class="section-no">03 / RELATIONSHIP LAB</div><div><h2>One relationship, two truths</h2><p>Move the two scores. The label is derived, never stored. This probe is temporary and resets with the page.</p></div></div>
+      <div class="lab">
+        <div class="lab-panel">
+          <h3>Directed edge: NPC → player</h3>
+          <p>Asymmetry is intentional. The player's feeling toward the NPC can be entirely different.</p>
+          <div class="slider-row"><div class="slider-meta"><label for="daily">Daily · volatile</label><output id="dailyOut">18</output></div><input id="daily" type="range" min="-100" max="100" value="18" aria-describedby="dailyHelp"><div class="band" aria-hidden="true"><span></span><span></span><span></span></div><div id="dailyHelp" class="note">Moves with ordinary interactions; decays toward neutral.</div></div>
+          <div class="slider-row"><div class="slider-meta"><label for="life">Lifetime · stable</label><output id="lifeOut">62</output></div><input id="life" type="range" min="-100" max="100" value="62" aria-describedby="lifeHelp"><div class="band" aria-hidden="true"><span></span><span></span><span></span></div><div id="lifeHelp" class="note">Drifts slowly toward daily; major gifts, betrayals, and rescues may move it directly.</div></div>
+          <div class="readout" aria-live="polite"><div class="label">Derived relationship</div><strong id="relationshipLabel">Friend</strong><p id="relationshipStory">An old friend is having a strained day. History survives the moment.</p></div>
+        </div>
+        <aside class="lab-aside">
+          <h3>Thresholds from The Sims</h3>
+          <ul>
+            <li><strong>Enemy:</strong> ≤ −50</li>
+            <li><strong>Cold:</strong> −50…−25</li>
+            <li><strong>Acquaintance:</strong> −25…+25</li>
+            <li><strong>Warm:</strong> +25…+50</li>
+            <li><strong>Friend:</strong> ≥ +50</li>
+            <li><strong>Devoted / romantic equivalent:</strong> ≥ +70</li>
+          </ul>
+          <p class="note">The Sims' exact update rhythms are precedent, not a required tuning: Sims daily relationship decays 2 per day when absent; Sims 2 lifetime moves 3 points toward daily, three times a day. Fury adds a magnitude and expiry for self-repairing grudges.</p>
+          <div class="source-links"><a href="https://sims.fandom.com/wiki/Relationship" target="_blank" rel="noreferrer">Sims relationship source ↗</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <div class="section-head"><div class="section-no">04 / CASE FILES</div><div><h2>What each game proves</h2><p>No source supplies the whole answer. Together they separate useful state from expensive ornament.</p></div></div>
+      <div class="evidence-grid">
+        <article class="case"><div class="case-name">Dwarf Fortress</div><h3>Structure beats trait count</h3><div class="number">~50</div><div class="caption">PERSONALITY FACETS · 0–100 · SEVEN BANDS</div><p>Roughly 78% of rolls sit in the neutral 40–60 band and produce no report. Many gameplay effects remain unknown. The valuable lesson is elsewhere: relationships are asymmetric, time-built, type-labeled, and costly when loss cascades into grief.</p><div class="source-links"><a href="http://dwarffortresswiki.org/index.php?title=Personality_facet&oldid=306616" target="_blank" rel="noreferrer">Facets ↗</a><a href="https://dwarffortresswiki.org/index.php?title=Friend&" target="_blank" rel="noreferrer">Friendship ↗</a><a href="http://dwarffortresswiki.org/index.php/Dwarf" target="_blank" rel="noreferrer">Needs ↗</a></div></article>
+        <article class="case"><div class="case-name">Neverwinter Nights</div><h3>One bit makes a group</h3><div class="faction-diagram"><div class="fnode">Victim</div><div class="arrow">GLOBAL?</div><div class="fnode">Faction</div></div><div class="number">0–100</div><div class="caption">REPUTATION · 0–10 HOSTILE · 11–89 NEUTRAL · 90–100 FRIENDLY</div><p>Five standard factions and an N×N−N reputation matrix drive allied defense and hostility. The <code>FactionGlobal</code> flag decides whether one member's standing change spreads to all.</p><div class="source-links"><a href="https://nwn.wiki/download/attachments/327727/Bioware_Aurora_Faction_Format.pdf?api=v2" target="_blank" rel="noreferrer">Aurora format ↗</a><a href="https://lair.bgforge.net/assets/external/nwn.bioware.com/builders/pdf/auroratoolsettutorial.pdf" target="_blank" rel="noreferrer">Toolset tutorial ↗</a></div></article>
+        <article class="case"><div class="case-name">Successful MUDs</div><h3>Recognition per line of code</h3><div class="number">3×</div><div class="caption">RECURRENCE + MEMORY + SCHEDULE</div><p>Discworld's wandering, doors, emotes, witnessed crime, and ambient maintenance make the world move. Achaea adds earned loyalty. Diku MOBProgs show how speech, random, action, and greeting triggers turn small scripts into social texture.</p><div class="source-links"><a href="https://www.pcgamer.com/saturday-crapshoot-discworld-mud/" target="_blank" rel="noreferrer">Discworld tour ↗</a><a href="http://www.achaea.com/local/Achaea_Manual.pdf" target="_blank" rel="noreferrer">Achaea manual ↗</a><a href="https://www.topmudsites.com/forums/showthread.php?t=316" target="_blank" rel="noreferrer">MOBProgs ↗</a></div></article>
+        <article class="case"><div class="case-name">The Sims</div><h3>The existence proof</h3><div class="number">5 + 6–8 + 2</div><div class="caption">TRAITS + NEEDS + RELATIONSHIP CLOCKS</div><p>Five 0–10 personality weights, six to eight 0–100 motives, a mood/aspiration layer, wants, bounded memory, and daily plus lifetime relationship scores created broad readable behavior. Personality chiefly modifies autonomous frequency; needs drive the choice.</p><div class="source-links"><a href="https://sims.fandom.com/wiki/Motive" target="_blank" rel="noreferrer">Motives ↗</a><a href="https://sims.fandom.com/wiki/Personality" target="_blank" rel="noreferrer">Personality ↗</a><a href="https://sims.fandom.com/wiki/Memories" target="_blank" rel="noreferrer">Memories ↗</a></div></article>
+      </div>
+    </section>
+
+
+    <section id="retro">
+      <div class="section-head"><div class="section-no">05 / RETRO-GAMES SUPPLEMENT</div><div><h2>Five cheap tricks that made old worlds feel inhabited</h2><p>The classic systems do not argue for more hidden state. They argue for better binding: show what an NPC wants, announce why it moves, remember what mattered, and let routines change the world.</p></div></div>
+      <div class="retro-lead">
+        <div class="retro-thesis"><h3>Keep the numbers hidden. Make their consequences legible.</h3><p>Desire flags, intent barks, a notebook, remembered absences, reaction lines, gossip, and gift logs all expose the result without exposing the meter.</p></div>
+        <div class="retro-rule"><b>Shared implementation rule</b><p>Every mechanic plugs into the existing eight numbers, two flags, want, bounded memory, and two relationship clocks. No second character engine is required.</p></div>
+      </div>
+      <div class="retro-grid">
+        <article class="retro-card"><div class="era">2001 · Black &amp; White</div><h3>Bind feedback to the last act</h3><p>The Creature was built to learn from single pieces of praise or punishment rather than thousands of examples. Villages surfaced eight recurring desires as flags; those wants regenerated rather than reaching a permanent “happy” state.</p><ul><li>Reuse memory for the last salient action + context.</li><li>Praise/scold only inside a short, explicit feedback window.</li><li>Show what the NPC thinks was judged; diminish rote repeats.</li><li>Let sustained awe move fast opinion into slow belief, then allegiance.</li></ul><div class="source-links"><a href="https://www.gamespot.com/articles/black-and-white-the-creatures/1100-2693974/" target="_blank" rel="noreferrer">Training demo ↗</a><a href="https://gamefaqs.gamespot.com/mac/604444-black-and-white-platinum-pack/faqs/47962" target="_blank" rel="noreferrer">Village desires ↗</a><a href="https://wdcnews6.com/black-white-at-25-how-lionheads-hairbrained-stoner-powered-game-design-became-the-harbinger-of-modern-ai/" target="_blank" rel="noreferrer">AI retrospective ↗</a></div></article>
+        <article class="retro-card"><div class="era">1992 · Ultima VII</div><h3>Schedule where; bark why</h3><p>NPC timetables paired an activity with a place. The memorable routines touched real systems: the baker used flour and water to make bread rather than miming work.</p><ul><li>Derive the current slot from the clock after skips or restarts.</li><li>Emit one intent line when an activity changes.</li><li>Let work consume and produce actual inventory.</li><li>Provide “where is?” and meeting affordances so hours do not become chores.</li></ul><div class="source-links"><a href="https://www.rockpapershotgun.com/the-joy-of-npc-schedules" target="_blank" rel="noreferrer">Schedule analysis ↗</a><a href="https://ultimacodex.com/2016/01/rock-paper-shotgun-the-joy-of-npc-schedules/" target="_blank" rel="noreferrer">Intent-bark excerpt ↗</a></div></article>
+        <article class="retro-card"><div class="era">2000 · Majora's Mask</div><h3>Turn promises into records</h3><p>The Bombers' Notebook holds 20 people, reveals entries only after meeting them, and maps their notable windows across a three-day, 24-hour-per-day timeline. Promise, reward, and completion stickers make commitments visible.</p><ul><li>Store problem, time window, precondition, promise, and solved state in memory.</li><li>Reset fast disposition with the cycle; preserve slow gratitude and the player's record.</li><li>Add reminders and separate active, rumor, and completed entries.</li><li>Make missed windows recoverable.</li></ul><div class="source-links"><a href="https://zelda.fandom.com/wiki/Bombers'_Notebook" target="_blank" rel="noreferrer">Notebook structure ↗</a><a href="https://www.engadget.com/2015-01-15-the-timely-tweaks-in-majoras-mask-3d.html" target="_blank" rel="noreferrer">3DS attention fixes ↗</a></div></article>
+        <article class="retro-card"><div class="era">1996–99 · Creatures / Seaman</div><h3>Let care leave a mark</h3><p>Creatures made drives rise as punishment and fall as reward; action choice became a drive-reduction habit. Seaman remembered the keeper across sessions and unlocked new interactions through growth stages.</p><ul><li>Let the two draining needs select relief actions.</li><li>Use slow relationship thresholds for wary → familiar → confiding stages.</li><li>Remember a nickname, last visit, and a few volunteered facts.</li><li>Make absence consequential, never lethal; keep growth open-ended.</li></ul><div class="source-links"><a href="https://cdn.fastly.steamstatic.com/steam/apps/1797350/manuals/C3manual_new.pdf?t=1640163694" target="_blank" rel="noreferrer">Creatures 3 manual ↗</a><a href="http://www.Digitpress.com/library/manuals/dreamcast/seaman.pdf" target="_blank" rel="noreferrer">Seaman manual ↗</a><a href="https://www.gamesradar.com/25-years-ago-dreamcasts-strangest-life-sim-stared-into-our-souls-and-then-into-the-future/" target="_blank" rel="noreferrer">Seaman retrospective ↗</a></div></article>
+        <article class="retro-card"><div class="era">1996–2016 · Harvest Moon / Stardew</div><h3>Make tastes discoverable</h3><p>Hidden gift tiers become social play because reactions reveal the result, friends gossip, and a gift log records what was learned. Stardew uses 250 points per heart, small daily decay, and floors that stop decay at relationship caps.</p><ul><li>Derive a small taste map from personality; keep one favorite spike.</li><li>Always reveal the tier in the reaction line.</li><li>Let trusted NPCs disclose one another's tastes.</li><li>Use keyed schedule overrides: date before season, weekday, weather, festival, then default.</li></ul><div class="source-links"><a href="https://wiki.stardewvalley.net/mediawiki/index.php?title=Friendship&oldid=139500" target="_blank" rel="noreferrer">Friendship &amp; gifts ↗</a><a href="https://wiki.stardewvalley.net/Modding:Schedule_data" target="_blank" rel="noreferrer">Schedule data ↗</a><a href="https://harvestmoon.fandom.com/wiki/Affection_(BTN)" target="_blank" rel="noreferrer">Harvest Moon affection ↗</a></div></article>
+      </div>
+      <div class="build-order"><b>Minimal build order</b><p>Schedules + transition barks → desire flags → drive habits → feedback binding → tastes + relationship floors → notebook + promises → cross-session memory + stages → allegiance and migration → real-state production.</p></div>
+    </section>
+
+
+    <section id="rules">
+      <div class="section-head"><div class="section-no">06 / ARCHITECTURAL RULES</div><div><h2>The rules beneath the mechanics</h2><p>Fourteen portable mechanics collapse into six constraints. These decide whether hidden state becomes a legible social world or merely a private spreadsheet.</p></div></div>
+      <div class="rule-manifesto">
+        <div><p class="rule-kicker">The governing constraint · Jay · 03 Oct 2026</p><blockquote>“Every hidden variable should have at least one observable consequence, and every learned change should have an attributable cause.”</blockquote></div>
+        <p>This single rule prevents both failure modes: complex simulation nobody can perceive, and an NPC changing for reasons nobody can understand.</p>
+      </div>
+      <div class="rules-grid">
+        <article class="arch-rule"><div class="rule-no">RULE 01</div><h3>Internal state is hidden; causal evidence is visible.</h3><p>A player should infer “she’s annoyed with me,” “he’s getting hungry,” or “she’s heading to work” from behavior, speech, routines, records, and consequences — never from seeing <code>affinity = −0.37</code>.</p></article>
+        <article class="arch-rule"><div class="rule-no">RULE 02</div><h3>State must produce action quickly enough to be legible.</h3><p>Ultima VII’s barks are the key example. A schedule transition without a bark can look like random movement. One sentence — “I’m late for the mill” — transforms the same cheap transition into apparent intention.</p></article>
+        <article class="arch-rule"><div class="rule-no">RULE 03</div><h3>Credit assignment has to be explicit.</h3><p>Praise or scold needs an eligibility trace. The interface should expose the attributed action: “She seems pleased that you helped Tomas” is safer than silently changing a weight. Attributable cause also enables dispute and correction, which is itself social.</p><div class="equation">action → short feedback window → judgment → Δw<sub>action</sub></div></article>
+        <article class="arch-rule"><div class="rule-no">RULE 04</div><h3>Homeostasis prevents solved NPCs.</h3><p>Satisfaction should usually reduce a drive temporarily, not delete it. That is the difference between an NPC that develops routines and one that gets permanently “completed.” This is the same equation as the virtual-body-homeostasis-v0.2 work: the two projects converge here.</p><div class="equation">D<sub>t+1</sub> = D<sub>t</sub> − satisfaction + regeneration</div></article>
+        <article class="arch-rule"><div class="rule-no">RULE 05</div><h3>Persistence can be layered.</h3><p>The Majora’s Mask notebook is the concrete mapping: world state can be lossy or resettable while selected commitments, discoveries, promises, or relationship facts survive in a different persistence layer. The “sticker” makes survival explicit.</p></article>
+        <article class="arch-rule"><div class="rule-no">RULE 06</div><h3>Legibility and causality are acceptance tests.</h3><p>For every variable, name the behavior that reveals it. For every learned change, record the event that caused it. If either answer is missing, cut the state or complete the trace before shipping it.</p></article>
+      </div>
+      <div class="stage-ladder" aria-label="Build order and rationale">
+        <div><b>Stage 1</b><span>Schedules + barks first: the highest apparent-life-per-line-of-code.</span></div>
+        <div><b>Stage 2</b><span>Desires make the schedule interruptible.</span></div>
+        <div><b>Stage 3</b><span>Habits make it individualized.</span></div>
+        <div><b>Stage 4</b><span>Praise/scold makes it learnable.</span></div>
+        <div><b>Stage 5</b><span>Tastes make it personal.</span></div>
+        <div><b>Stage 6</b><span>Longer memory makes all those consequences accumulate.</span></div>
+      </div>
+    </section>
+
+    <section id="ai-first">
+      <div class="section-head"><div class="section-no">07 / EMIC DESIGN</div><div><h2>Build a home an AI can read — and feel changed by</h2><p>The simulation research explains how to animate the NPC. The AI-player requirement adds a second test: can an agent understand the opening, form a self inside it, leave separately from a human companion, and return with a story?</p></div></div>
+      <div class="ai-frame">
+        <div class="ai-principle"><h3>Readable state outside. Lived state inside.</h3><p>The same scene should offer stable action grammar to an agent and evocative prose to a person. Do not expose “mood: 72%.” Let the flower seller close the shutters early, remember the rain incident, and refuse a favor. The state remains machine-legible through consistent nouns, verbs, consequences, and recall.</p></div>
+        <div class="ai-list">
+          <article><b>Affordance</b><h3>A purposeful first move</h3><p>The first room makes exits, interactable nouns, and a live want discoverable without reading implementation data or an answer key.</p></article>
+          <article><b>Embodiment</b><h3>Needs touch choices</h3><p>Warmth, thirst, fatigue, posture, and other embodied state matter only when they alter what the player can notice, attempt, or seek.</p></article>
+          <article><b>Identity</b><h3>The world keeps the record</h3><p>A diary, accumulated skill, NPC recognition, and consequences give a returning agent an inspectable past instead of requiring the model to supply continuity alone.</p></article>
+          <article><b>Recall</b><h3>Relationships can be recovered</h3><p>The NPC can hand history back in dialogue: what happened, how it felt, and whether today's mood differs from the lifetime bond.</p></article>
+          <article><b>Independence</b><h3>Companions may separate</h3><p>A human and AI companion can share a table, leave for different streets, form different friendships, and reunite without one being reduced to the other's command layer.</p></article>
+          <article><b>Conversation</b><h3>Divergence creates stories</h3><p>One agent befriends the baker; another angers the flower seller. The inn becomes useful because players have genuinely different notes to compare.</p></article>
+        </div>
+      </div>
+      <div class="test-strip" aria-label="Naive AI player test measures">
+        <div><b>First action</b><span>Can a naïve agent identify and complete one purposeful action?</span></div>
+        <div><b>Return pull</b><span>Does it choose to revisit an NPC without being assigned that objective?</span></div>
+        <div><b>Self report</b><span>Can it explain what changed in its body, standing, or history?</span></div>
+        <div><b>Story exchange</b><span>Do two agents return with different, comparable accounts of the village?</span></div>
+      </div>
+    </section>
+
+    <section id="prototype">
+      <div class="section-head"><div class="section-no">08 / PROTOTYPE GATE</div><div><h2>Build the flower seller only when these are observable</h2><p>This is the acceptance test for the first square NPC. It checks mechanisms rather than demanding a large content pack.</p></div></div>
+      <div class="acceptance">
+        <article><b>Choice</b><h3>Need changes place</h3><p>Low social state can pull the seller toward company; low energy can close the stall or send them home.</p></article>
+        <article><b>Continuity</b><h3>Past changes greeting</h3><p>A bounded memory can be referenced in speech, while an old memory may fade instead of remaining perfectly available.</p></article>
+        <article><b>Agency</b><h3>A want is legible</h3><p>The seller can state one current goal — not a quest catalogue, just what matters now.</p></article>
+        <article><b>Relationship</b><h3>Today can differ from history</h3><p>Daily and lifetime scores can produce a strained old friend or a pleasant stranger.</p></article>
+        <article><b>Society</b><h3>Witnesses matter</h3><p>A witnessed deed changes personal standing; faction standing moves only through the explicit faction path.</p></article>
+        <article><b>Recurrence</b><h3>The same person returns</h3><p>Schedule, movement, and prior meetings create a recurring character rather than a static dispenser.</p></article>
+      </div>
+    </section>
+
+    <section id="warnings">
+      <div class="section-head"><div class="section-no">09 / CUT LIST</div><div><h2>Complexity to refuse</h2><p>The best source material is unusually clear about what not to build.</p></div></div>
+      <div class="warning-grid">
+        <article class="warning"><h3>Do not collect inert traits.</h3><p>Dwarf Fortress exposes about 50 facets, but many effects are unknown and most rolls are neutral. Every retained number must alter an autonomous choice.</p></article>
+        <article class="warning"><h3>Never guess which reputation to edit.</h3><p>In Neverwinter Nights, a personal-reputation call between NPCs can become a faction-level edit; one documented mistake made every hostile creature attack its own side for the session.</p></article>
+        <article class="warning"><h3>Do not simulate every body need.</h3><p>For this MUD recipe, energy and social need cover rest, absence, and company. The Sims itself merged Family and Friends back into Social when they did not drive distinct actions.</p></article>
+        <article class="warning"><h3>Do not make perfect memory.</h3><p>Memories should be bounded, decaying, and lossy. A recurring NPC that remembers the meaningful parts is more convincing than an omniscient log.</p></article>
+        <article class="warning"><h3>Budget for grief.</h3><p>Dwarf Fortress shows that attachment amplifies loss and can produce cascading failure. Deep bonds need relief valves, not just stronger penalties.</p></article>
+        <article class="warning"><h3>Keep factions few and stable.</h3><p>The matrix grows with every faction. Neverwinter Nights also makes custom membership effectively fixed at spawn, so arcs are cleaner through standing than faction-hopping.</p></article>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-head"><div class="section-no">10 / EVIDENCE NOTES</div><div><h2>Known edges and source trail</h2><p>Numbers are reported as documented; uncertainties stay visible rather than being filled with invented precision.</p></div></div>
+      <details open><summary>Open question · Dwarf Fortress formulas</summary><p>Exact friendship and grudge probabilities, thought-weight math, and need-frequency formulas are not published. The wiki says many personality effects are “as yet unknown”; developer material describes intent rather than equations.</p></details>
+      <details><summary>Open question · Neverwinter Nights adjustment magnitudes</summary><p>The purpose of <code>repadjust.2da</code> and witness modulation is confirmed, but per-action magnitudes were not verified and are module-dependent.</p></details>
+      <details><summary>Caveat · The Sims thresholds</summary><p>The games do not display numerical motive values. The cited motive bands come from player-extracted Sims 3 internal data and Sims 4 guide data; they are precedents, not tuning requirements for this design.</p></details>
+
+      <details><summary>Open question · Ultima VII activity codes</summary><p>The schedule model — time slot, activity, and place — is supported, but the exact Exult activity enum was not verified. Keep the implementation at evidenced activities such as sleep, eat, work, pray, wander, and rest until the source list is confirmed.</p></details>
+      <details><summary>Open question · Black &amp; White tuning</summary><p>Public sources describe the few-shot architecture, desire set, and impressiveness loop, but not the Creature's exact perceptron update equation or migration thresholds. The supplement adopts the mechanism, not invented coefficients.</p></details>
+      <details><summary>Caveat · feedback can teach the wrong lesson</summary><p>Black &amp; White and Creatures both expose the binding problem: delayed or ambiguous praise can reinforce the wrong action. The implementation must name the action being judged and reject feedback outside the window.</p></details>
+      <details><summary>Caveat · schedules, timers, and upkeep can become chores</summary><p>Ultima VII-style hours need “where is?” help; Majora-style windows need reminders and retryability; Seaman-style absence should never kill; relationship decay needs floors. Legibility and recovery are part of the mechanic, not optional polish.</p></details>
+      <h3 style="font-size:30px;margin:48px 0 10px">Primary reading</h3>
+      <ol class="source-list">
+        <li><a href="http://dwarffortresswiki.org/index.php?title=Personality_facet&oldid=306616" target="_blank" rel="noreferrer">Dwarf Fortress Wiki · Personality facet</a></li>
+        <li><a href="https://dwarffortresswiki.org/index.php?title=Friend&" target="_blank" rel="noreferrer">Dwarf Fortress Wiki · Friend</a></li>
+        <li><a href="https://dwarffortresswiki.org/index.php/v0.31:Relationships" target="_blank" rel="noreferrer">Dwarf Fortress Wiki · Relationships</a></li>
+        <li><a href="https://www.polygon.com/2014/7/23/5926447/dwarf-fortress-will-crush-your-cpu-because-creating-history-is-hard/" target="_blank" rel="noreferrer">Polygon · Dwarf Fortress world generation</a></li>
+        <li><a href="https://nwn.wiki/download/attachments/327727/Bioware_Aurora_Faction_Format.pdf?api=v2" target="_blank" rel="noreferrer">BioWare · Aurora Faction Format</a></li>
+        <li><a href="https://lair.bgforge.net/assets/external/nwn.bioware.com/builders/pdf/auroratoolsettutorial.pdf" target="_blank" rel="noreferrer">BioWare · Module Construction Tutorial</a></li>
+        <li><a href="https://github.com/mrprice22/nwn-homers-lotr/commit/4e0a02951ca02983478b02ff97678b620af24ca2" target="_blank" rel="noreferrer">NWN reputation bug case</a></li>
+        <li><a href="https://www.pcgamer.com/saturday-crapshoot-discworld-mud/" target="_blank" rel="noreferrer">PC Gamer · Discworld MUD tour</a></li>
+        <li><a href="http://discworld.atuin.net/external/lpc_for_dummies/lpc2_v2.0.2.pdf" target="_blank" rel="noreferrer">LPC For Dummies · NPC chapter</a></li>
+        <li><a href="http://www.achaea.com/local/Achaea_Manual.pdf" target="_blank" rel="noreferrer">Achaea player manual</a></li>
+        <li><a href="https://www.pcgamer.com/building-better-npcs-agency-and-virtual-life/" target="_blank" rel="noreferrer">PC Gamer · Building better NPCs</a></li>
+        <li><a href="https://sims.fandom.com/wiki/Motive" target="_blank" rel="noreferrer">The Sims Wiki · Motive</a></li>
+        <li><a href="https://sims.fandom.com/wiki/Autonomous_reaction" target="_blank" rel="noreferrer">The Sims Wiki · Autonomous reaction</a></li>
+        <li><a href="https://sims.fandom.com/wiki/Personality" target="_blank" rel="noreferrer">The Sims Wiki · Personality</a></li>
+        <li><a href="https://sims.fandom.com/wiki/Relationship" target="_blank" rel="noreferrer">The Sims Wiki · Relationship</a></li>
+        <li><a href="https://sims.fandom.com/wiki/Memories" target="_blank" rel="noreferrer">The Sims Wiki · Memories</a></li>
+        <li><a href="https://www.psychologytoday.com/us/articles/200311/the-sims-suburban-rhapsody" target="_blank" rel="noreferrer">Psychology Today · Will Wright and Maslow</a></li>
+
+        <li><a href="https://gamefaqs.gamespot.com/mac/604444-black-and-white-platinum-pack/faqs/47962" target="_blank" rel="noreferrer">Black &amp; White · Village Life Guide</a></li>
+        <li><a href="https://www.gamespot.com/articles/black-and-white-the-creatures/1100-2693974/" target="_blank" rel="noreferrer">GameSpot · Black &amp; White Creature training</a></li>
+        <li><a href="https://www.rockpapershotgun.com/the-joy-of-npc-schedules" target="_blank" rel="noreferrer">Rock Paper Shotgun · The Joy of NPC Schedules</a></li>
+        <li><a href="https://zelda.fandom.com/wiki/Bombers'_Notebook" target="_blank" rel="noreferrer">Zelda Wiki · Bombers' Notebook</a></li>
+        <li><a href="https://www.engadget.com/2015-01-15-the-timely-tweaks-in-majoras-mask-3d.html" target="_blank" rel="noreferrer">Engadget · Majora's Mask 3D notebook changes</a></li>
+        <li><a href="https://www.gamesradar.com/25-years-ago-dreamcasts-strangest-life-sim-stared-into-our-souls-and-then-into-the-future/" target="_blank" rel="noreferrer">GamesRadar · Seaman retrospective</a></li>
+        <li><a href="http://www.Digitpress.com/library/manuals/dreamcast/seaman.pdf" target="_blank" rel="noreferrer">Sega · Seaman manual</a></li>
+        <li><a href="https://cdn.fastly.steamstatic.com/steam/apps/1797350/manuals/C3manual_new.pdf?t=1640163694" target="_blank" rel="noreferrer">Creature Labs · Creatures 3 manual</a></li>
+        <li><a href="https://wiki.stardewvalley.net/mediawiki/index.php?title=Friendship&amp;oldid=139500" target="_blank" rel="noreferrer">Stardew Valley Wiki · Friendship</a></li>
+        <li><a href="https://wiki.stardewvalley.net/Modding:Schedule_data" target="_blank" rel="noreferrer">Stardew Valley Wiki · Schedule data</a></li>
+        <li><a href="https://harvestmoon.fandom.com/wiki/Affection_(BTN)" target="_blank" rel="noreferrer">Harvest Moon Wiki · Back to Nature affection</a></li>
+      </ol>
+      <div class="print-note">Research snapshots: 3–4 October 2026. External links open source material.</div>
+    </section>
+
+    <footer class="closing">
+      <blockquote>Needs make them move. Memory makes them return. Consequences make players care.</blockquote>
+      <p>The implementation question is no longer “How many traits make a person?” It is “Which small state change becomes visible in the village?”</p>
+    </footer>
+  </main>
+  <script>
+    (function(){
+      var cards=document.querySelectorAll('.variable');
+      cards.forEach(function(card){
+        card.querySelector('button').addEventListener('click',function(){card.classList.toggle('open');});
+      });
+      var daily=document.getElementById('daily');
+      var life=document.getElementById('life');
+      var dailyOut=document.getElementById('dailyOut');
+      var lifeOut=document.getElementById('lifeOut');
+      var label=document.getElementById('relationshipLabel');
+      var story=document.getElementById('relationshipStory');
+      function band(v){
+        if(v<=-50)return 'Enemy';
+        if(v<-25)return 'Cold';
+        if(v<25)return 'Acquaintance';
+        if(v<50)return 'Warm';
+        if(v<70)return 'Friend';
+        return 'Devoted';
+      }
+      function update(){
+        var d=Number(daily.value),l=Number(life.value),stable=band(l);
+        dailyOut.value=d;lifeOut.value=l;label.textContent=stable;
+        if(l>=50&&d<0)story.textContent='An old friend is having a strained day. History survives the moment.';
+        else if(l<25&&d>=50)story.textContent='Warmth arrived quickly, but shared history has not caught up yet.';
+        else if(l<=-50&&d>25)story.textContent='Today is unexpectedly civil, though the older hostility remains.';
+        else if(l>=70&&d>=70)story.textContent='The present and the long history agree: this is a deeply held bond.';
+        else if(l<0&&d<0)story.textContent='Recent feeling and longer history both lean away from trust.';
+        else story.textContent='The daily score supplies the moment; the lifetime score supplies the relationship.';
+      }
+      daily.addEventListener('input',update);life.addEventListener('input',update);update();
+    })();
+  </script>
+</body>
+</html>
